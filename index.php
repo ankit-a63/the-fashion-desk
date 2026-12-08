@@ -85,6 +85,10 @@ function fv_esc(string $s): string {
           </div>
         </div>
 
+        <p class="small fst-italic mb-3" style="color:#DDA7AC; font-family:var(--fv-font-serif); font-size:1.02rem;">
+          Crafted for Deepanshi — a truly special person whose creativity deserves its own digital atelier.
+        </p>
+
         <!-- 1. PASSWORD LOCK GATE (Shown first until unlocked) -->
         <div id="fv-lock-panel">
           <form id="fv-lock-form" class="vstack gap-3" autocomplete="off">
@@ -115,7 +119,7 @@ function fv_esc(string $s): string {
                 <i data-lucide="key-round"></i>
                 <span>Unlock The Fashion Desk</span>
               </button>
-              <span class="small" style="color:rgba(250,247,242,0.58);">Session-protected studio</span>
+              <span class="small" style="color:rgba(212,175,114,0.85);">Designed &amp; Developed by AD</span>
             </div>
           </form>
         </div>
@@ -221,6 +225,9 @@ function fv_esc(string $s): string {
           <?= fv_esc($profile['institution']) ?>
         </div>
         <div class="fv-muted" style="font-size:0.72rem;">Batch <?= fv_esc($profile['batch']) ?></div>
+        <div class="mt-2 pt-2 border-top" style="font-size:0.7rem; color:var(--fv-gold);">
+          Designed &amp; Developed by <strong>AD</strong>
+        </div>
       </div>
     </aside>
 

@@ -1,7 +1,8 @@
 # The Fashion Desk — Personal Digital Fashion Atelier
 
 **Tagline:** *Design Beyond Imagination*  
-**Designer:** Deepanshi  
+**Designer:** Deepanshi *(Dedicated to a truly special person &amp; designer)*  
+**Designed &amp; Developed by:** AD  
 **Profession:** Fashion Designing Student  
 **Institution:** Government Polytechnic Bansdeeh Ballia  
 **Batch:** 2024–2027  

@@ -29,7 +29,10 @@ export async function render(container) {
         <div class="col-lg-8">
           <div class="fv-eyebrow">Atelier Overview · ${esc(profile.institution)} · Batch ${esc(profile.batch)}</div>
           <h1 class="fv-page-title mt-1">Welcome back, ${esc(profile.full_name)}</h1>
-          <p class="fv-muted mb-0 mt-1">Your personal digital fashion studio. Track collections, sketch on croquis, build technical flats, and manage production records from one workspace.</p>
+          <p class="fv-muted mb-1 mt-1">Your personal digital fashion studio. Track collections, sketch on croquis, build garment &amp; jewellery designs, and manage production records from one workspace.</p>
+          <div class="small fst-italic" style="color:var(--fv-rose); font-family:var(--fv-font-serif); font-size:0.98rem;">
+            Bespoke studio crafted specially for ${esc(profile.full_name)} — a truly special designer · Designed &amp; Developed by AD
+          </div>
         </div>
         <div class="col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
           <button type="button" class="fv-btn-primary fv-btn-sm" data-dash-go="illustrations"><i data-lucide="pen-tool"></i><span>New Illustration</span></button>
