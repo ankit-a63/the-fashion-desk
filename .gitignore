@@ -1,0 +1,15 @@
+# Local overrides & environment files
+config/config.local.php
+.env
+*.log
+
+# Runtime user uploads (keep directory structure & .htaccess)
+uploads/*/*
+!uploads/*/.gitkeep
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

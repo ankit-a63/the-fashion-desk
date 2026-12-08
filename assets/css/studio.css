@@ -1,0 +1,384 @@
+/* ==========================================================================
+   The Fashion Desk — 3D Luxury Atelier Lock, Welcome & Studio Styles
+   ========================================================================== */
+
+/* 3D Editorial Landing & Password Gate Overlay */
+.fv-landing-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: radial-gradient(circle at 68% 42%, #2B241E 0%, #191613 55%, #0F0D0B 100%);
+  color: #FAF7F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s ease;
+}
+
+.fv-landing-screen.fv-landing-hidden {
+  opacity: 0;
+  transform: scale(1.03);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#fv-landing-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+#fv-landing-canvas:active {
+  cursor: grabbing;
+}
+
+.fv-landing-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8vw;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.fv-landing-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  width: 100%;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2.5rem;
+  align-items: center;
+  pointer-events: none;
+}
+
+@keyframes fvCardEntrance {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fv-landing-card {
+  pointer-events: auto;
+  background: rgba(24, 21, 18, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(214, 185, 130, 0.32);
+  border-left: 3px solid #D4AF72;
+  padding: 2.35rem 2.6rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  animation: fvCardEntrance 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fv-landing-card .fv-eyebrow {
+  color: #D4AF72;
+}
+
+.fv-landing-h1 {
+  font-family: var(--fv-font-serif);
+  font-size: clamp(2.45rem, 4.6vw, 3.8rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.04;
+  margin: 0.35rem 0 0.65rem;
+  color: #FAF7F2;
+}
+
+.fv-landing-tagline {
+  font-family: var(--fv-font-serif);
+  font-style: italic;
+  font-size: 1.32rem;
+  color: #DDA7AC;
+  margin-bottom: 1.35rem;
+}
+
+.fv-designer-badge {
+  border-top: 1px solid rgba(230, 218, 198, 0.22);
+  border-bottom: 1px solid rgba(230, 218, 198, 0.22);
+  padding: 0.9rem 0;
+  margin-bottom: 1.45rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1.25rem;
+  font-size: 0.85rem;
+}
+
+.fv-designer-badge strong {
+  display: block;
+  color: #FAF7F2;
+  font-weight: 600;
+}
+
+.fv-designer-badge span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #BFA882;
+}
+
+.fv-lock-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.fv-lock-input {
+  background: rgba(255, 253, 249, 0.08);
+  border: 1px solid rgba(214, 185, 130, 0.4);
+  color: #FAF7F2;
+  padding: 0.68rem 2.8rem 0.68rem 0.95rem;
+  width: 100%;
+  border-radius: 3px;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+.fv-lock-input::placeholder {
+  color: rgba(250, 247, 242, 0.45);
+  letter-spacing: normal;
+}
+.fv-lock-input:focus {
+  outline: 2px solid #D4AF72;
+  outline-offset: 2px;
+  background: rgba(255, 253, 249, 0.13);
+}
+
+.fv-lock-toggle {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: 0;
+  color: #D4AF72;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.fv-btn-champagne {
+  background: linear-gradient(135deg, #D4AF72 0%, #B68F4C 100%);
+  color: #161412;
+  border: 1px solid #DFC18B;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+.fv-btn-champagne:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(212, 175, 114, 0.32);
+  color: #161412;
+}
+
+.fv-btn-glass {
+  background: rgba(255, 253, 249, 0.08);
+  color: #FAF7F2;
+  border: 1px solid rgba(230, 218, 198, 0.32);
+  border-radius: 3px;
+  font-size: 0.86rem;
+  padding: 0.6rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.fv-btn-glass:hover {
+  background: rgba(255, 253, 249, 0.16);
+  border-color: #D4AF72;
+  color: #FAF7F2;
+}
+
+.fv-3d-hud {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  min-height: 360px;
+}
+
+.fv-cam-pill {
+  background: rgba(24, 21, 18, 0.72);
+  color: #E8DCC8;
+  border: 1px solid rgba(212, 175, 114, 0.35);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.fv-cam-pill.active, .fv-cam-pill:hover {
+  background: #D4AF72;
+  color: #161412;
+}
+
+@keyframes fvShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+.fv-shake {
+  animation: fvShake 0.42s ease;
+}
+
+/* Stat Tiles (Real counts only) */
+.fv-stat-tile {
+  background: var(--fv-surface);
+  border: 1px solid var(--fv-border);
+  padding: 1rem 1.15rem;
+  border-radius: var(--fv-radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.fv-stat-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--fv-gold-bright);
+}
+.fv-stat-num {
+  font-family: var(--fv-font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.fv-stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fv-ink-muted);
+}
+
+/* Illustration Studio Workspace */
+.fv-studio-layout {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 290px;
+  gap: 1rem;
+  align-items: start;
+}
+
+.fv-tool-rail {
+  background: var(--fv-surface);
+  border: 1px solid var(--fv-border);
+  border-radius: var(--fv-radius);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.fv-tool-btn {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: var(--fv-radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.62rem;
+  color: var(--fv-ivory);
+  cursor: pointer;
+}
+.fv-tool-btn:hover {
+  background: rgba(212, 175, 114, 0.14);
+}
+.fv-tool-btn.active {
+  background: linear-gradient(135deg, #D4AF72 0%, #B68F4C 100%);
+  color: #141210;
+  font-weight: 600;
+}
+
+.fv-canvas-stage {
+  background: #14120F;
+  border: 1px solid var(--fv-border);
+  border-radius: var(--fv-radius);
+  padding: 1rem;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 640px;
+}
+
+.fv-canvas-frame {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--fv-border-strong);
+  background: #FAF7F2;
+  touch-action: none;
+}
+
+/* Garment Design Studio */
+.fv-garment-stage {
+  background: #14120F;
+  border: 1px solid var(--fv-border);
+  border-radius: var(--fv-radius);
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.fv-garment-view-box {
+  background: #FAF7F2;
+  border: 1px solid var(--fv-border-strong);
+  padding: 1rem;
+  text-align: center;
+  border-radius: 2px;
+}
+
+.fv-garment-view-box svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+}
+
+/* Swatch Circle */
+.fv-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 247, 242, 0.35);
+  display: inline-block;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1199.98px) {
+  .fv-studio-layout {
+    grid-template-columns: 1fr;
+  }
+  .fv-tool-rail {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .fv-tool-btn {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .fv-landing-content {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  .fv-landing-card {
+    padding: 1.5rem;
+  }
+  .fv-garment-stage {
+    grid-template-columns: 1fr;
+  }
+}
