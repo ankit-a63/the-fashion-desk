@@ -102,8 +102,8 @@ export async function render(container) {
                 <strong>2. XAMPP MySQL Database Backup &amp; Recovery Instructions</strong>
                 <ul class="mb-0 mt-1 ps-3 fv-muted">
                   <li><strong>phpMyAdmin Export:</strong> Open <code>http://localhost/phpmyadmin</code> → select <code>fashionverse_db</code> → click <strong>Export</strong> → Quick / SQL → Go.</li>
-                  <li><strong>Command Line Backup:</strong> Run <code>C:\xampp\mysql\bin\mysqldump.exe -u root fashionverse_db &gt; E:\AD\backup_fashionverse.sql</code>.</li>
-                  <li><strong>Media Recovery:</strong> Always copy <code>E:\AD\uploads\</code> alongside your SQL dump so uploaded fabric swatches, moodboard images, and illustration thumbnails stay intact.</li>
+                  <li><strong>Command Line Backup:</strong> Run <code>C:\\xampp\\mysql\\bin\\mysqldump.exe -u root fashionverse_db &gt; E:\\AD\\backup_fashionverse.sql</code>.</li>
+                  <li><strong>Media Recovery:</strong> Always copy <code>E:\\AD\\uploads\\</code> alongside your SQL dump so uploaded fabric swatches, moodboard images, and illustration thumbnails stay intact.</li>
                 </ul>
               </div>
             </div>

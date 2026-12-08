@@ -1,4 +1,9 @@
-// FASHIONVERSE Core API, Accessible Modals, Toasts & Form Validation Utilities
+// The Fashion Desk Core API, Accessible Modals, Toasts & Form Validation Utilities
+import { handleVercelRequest } from './vercel-store.js';
+
+export function isVercelRuntime() {
+  return document.querySelector('meta[name="fv-runtime"]')?.getAttribute('content') === 'vercel';
+}
 
 export function getCsrfToken() {
   return document.querySelector('meta[name="fv-csrf"]')?.getAttribute('content') || '';
@@ -20,6 +25,9 @@ export function formatCurrency(amount) {
 }
 
 async function request(url, options = {}) {
+  if (isVercelRuntime()) {
+    return handleVercelRequest(url, options.method || 'GET', options.body || null, options.body instanceof FormData);
+  }
   const headers = {
     'X-CSRF-Token': getCsrfToken(),
     ...(options.headers || {}),

@@ -40,6 +40,22 @@ function initAtelierExperience() {
     lockPanel?.classList.add('d-none');
     welcomePanel?.classList.remove('d-none');
     appShell?.classList.remove('d-none');
+  } else if (document.querySelector('meta[name="fv-runtime"]')?.getAttribute('content') === 'vercel') {
+    api.get('api/auth.php').then((res) => {
+      if (res?.authenticated) {
+        window.__FV_AUTHENTICATED = true;
+        lockPanel?.classList.add('d-none');
+        welcomePanel?.classList.remove('d-none');
+        appShell?.classList.remove('d-none');
+        if (sessionStorage.getItem('fv_entered_studio') === '1') {
+          landing.classList.add('fv-landing-hidden');
+          isLandingActive = false;
+          if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+          startAmbientBg();
+        }
+        window.dispatchEvent(new CustomEvent('fv:unlocked'));
+      }
+    }).catch(() => {});
   }
 
   // Show/hide password toggle

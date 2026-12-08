@@ -32,6 +32,7 @@ function fv_esc(string $s): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="fv-runtime" content="php">
   <meta name="fv-csrf" content="<?= fv_esc($csrfToken) ?>">
   <title>The Fashion Desk | <?= fv_esc($profile['full_name']) ?> — Digital Fashion Atelier</title>
 
