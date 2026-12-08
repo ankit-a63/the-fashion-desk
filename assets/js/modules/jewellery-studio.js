@@ -62,14 +62,17 @@ const GEM_PRESETS = [
 function getBaseCurvePoints(category, slotCount = 13) {
   const pts = [];
   if (category === 'Choker' || category === 'Necklace' || category === 'Mangalsutra' || category === 'Matha Patti') {
-    const yDip = category === 'Choker' ? 0.54 : (category === 'Matha Patti' ? -0.45 : (category === 'Mangalsutra' ? 0.96 : 1.16));
-    const yTop = category === 'Matha Patti' ? 0.45 : 0.78;
-    const xSpread = category === 'Choker' ? 1.32 : 1.5;
+    const yDip = category === 'Choker' ? 0.56 : (category === 'Matha Patti' ? -0.45 : (category === 'Mangalsutra' ? 0.96 : 1.14));
+    const yTop = category === 'Matha Patti' ? 0.45 : 0.80;
+    const xSpread = category === 'Choker' ? 1.56 : 1.68;
+    const zBase = category === 'Matha Patti' ? 0.08 : 0.14;
+    const zCurve = category === 'Matha Patti' ? 0.35 : 0.34;
     for (let i = 0; i < slotCount; i++) {
       const t = (i / Math.max(1, slotCount - 1)) * 2 - 1;
       const x = t * xSpread;
       const y = yTop - (1 - t * t) * yDip;
-      const z = (1 - Math.abs(t)) * 0.42;
+      // Keep the entire necklace arc & hanging drops well in front of the velvet bust surface
+      const z = zBase + (1 - t * t) * zCurve;
       pts.push({ x, y, z, rotZ: category === 'Matha Patti' ? t * 0.35 : -t * 0.42 });
     }
     return pts;
@@ -77,7 +80,7 @@ function getBaseCurvePoints(category, slotCount = 13) {
   if (category === 'Jhumka' || category === 'Chandbali' || category === 'Studs & Drops') {
     for (let i = 0; i < slotCount; i++) {
       const frac = i / Math.max(1, slotCount - 1);
-      pts.push({ x: -0.96, y: 0.92 - frac * 1.68, z: 0, rotZ: 0, mirrorX: 0.96 });
+      pts.push({ x: -0.98, y: 0.98 - frac * 1.82, z: 0.05, rotZ: 0, mirrorX: 0.98 });
     }
     return pts;
   }
@@ -221,17 +224,17 @@ export function buildDefaultParts(category, metalColor, gemColor, accentColor) {
   }
   // Choker / Necklace / Matha Patti / Brooch / Kamarbandh / Payal
   return [
-    { id: 'p1', type: 'pearl', color: accentColor, scale: 0.95, dropType: 'none', tilt: 0 },
-    { id: 'p2', type: 'kundan', color: gemColor, scale: 1.0, dropType: 'short-pearl', tilt: 0 },
-    { id: 'p3', type: 'pearl', color: accentColor, scale: 0.95, dropType: 'none', tilt: 0 },
-    { id: 'p4', type: 'emerald-cut', color: gemColor, scale: 1.05, dropType: 'short-pearl', tilt: 0 },
-    { id: 'p5', type: 'gold-bead', color: metalColor, scale: 1.0, dropType: 'none', tilt: 0 },
-    { id: 'p6', type: 'meenakari', color: gemColor, scale: 1.25, dropType: 'tassel', tilt: 0 },
-    { id: 'p7', type: 'gold-bead', color: metalColor, scale: 1.0, dropType: 'none', tilt: 0 },
-    { id: 'p8', type: 'emerald-cut', color: gemColor, scale: 1.05, dropType: 'short-pearl', tilt: 0 },
-    { id: 'p9', type: 'pearl', color: accentColor, scale: 0.95, dropType: 'none', tilt: 0 },
-    { id: 'p10', type: 'kundan', color: gemColor, scale: 1.0, dropType: 'short-pearl', tilt: 0 },
-    { id: 'p11', type: 'pearl', color: accentColor, scale: 0.95, dropType: 'none', tilt: 0 },
+    { id: 'p1', type: 'pearl', color: accentColor, scale: 0.85, dropType: 'none', tilt: 0 },
+    { id: 'p2', type: 'kundan', color: gemColor, scale: 0.88, dropType: 'short-pearl', tilt: 0 },
+    { id: 'p3', type: 'pearl', color: accentColor, scale: 0.85, dropType: 'none', tilt: 0 },
+    { id: 'p4', type: 'emerald-cut', color: gemColor, scale: 0.92, dropType: 'short-pearl', tilt: 0 },
+    { id: 'p5', type: 'gold-bead', color: metalColor, scale: 0.9, dropType: 'none', tilt: 0 },
+    { id: 'p6', type: 'meenakari', color: gemColor, scale: 1.08, dropType: 'tassel', tilt: 0 },
+    { id: 'p7', type: 'gold-bead', color: metalColor, scale: 0.9, dropType: 'none', tilt: 0 },
+    { id: 'p8', type: 'emerald-cut', color: gemColor, scale: 0.92, dropType: 'short-pearl', tilt: 0 },
+    { id: 'p9', type: 'pearl', color: accentColor, scale: 0.85, dropType: 'none', tilt: 0 },
+    { id: 'p10', type: 'kundan', color: gemColor, scale: 0.88, dropType: 'short-pearl', tilt: 0 },
+    { id: 'p11', type: 'pearl', color: accentColor, scale: 0.85, dropType: 'none', tilt: 0 },
   ];
 }
 
@@ -840,20 +843,22 @@ export async function render(container) {
     const pts = getBaseCurvePoints(cat, totalSlots);
 
     // Optional Velvet Bust for Neck Pieces when Display Stand is On
+    // Flattened Z-profile & recessed behind z <= -0.04 so beads and pendants never clip inside the bust
     if (showDisplayStand && (cat === 'Choker' || cat === 'Necklace' || cat === 'Mangalsutra')) {
       const bustPts = [
         new THREE.Vector2(0.0, -1.55),
-        new THREE.Vector2(1.45, -1.45),
-        new THREE.Vector2(1.32, -0.35),
-        new THREE.Vector2(0.68, 0.55),
-        new THREE.Vector2(0.54, 1.15),
+        new THREE.Vector2(1.42, -1.45),
+        new THREE.Vector2(1.24, -0.35),
+        new THREE.Vector2(0.64, 0.55),
+        new THREE.Vector2(0.50, 1.15),
         new THREE.Vector2(0.0, 1.2),
       ];
       const bust = new THREE.Mesh(
         new THREE.LatheGeometry(bustPts, 36),
-        new THREE.MeshStandardMaterial({ color: 0x161412, roughness: 0.85, metalness: 0.04, transparent: true, opacity: 0.88 })
+        new THREE.MeshStandardMaterial({ color: 0x161412, roughness: 0.88, metalness: 0.04 })
       );
-      bust.position.set(0, 0.1, -0.45);
+      bust.scale.set(1.0, 1.0, 0.36);
+      bust.position.set(0, 0.06, -0.54);
       rootGroup.add(bust);
     }
 
