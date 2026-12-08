@@ -294,8 +294,6 @@ export function exportJewelleryPDF(item, profile = {}) {
       ['Metal Finish', `${item.metal_finish || ''} (${item.metal_color || ''})`],
       ['Gemstone & Accent', `${item.gem_color || ''} / ${item.accent_color || ''}`],
       ['3D Assembled Parts', partsSummary],
-      ['Estimated Weight', `${Number(item.weight_grams || 0).toFixed(2)} g`],
-      ['Estimated Material Cost', `INR ${Number(item.estimated_cost || 0).toFixed(2)}`],
       ['Karigar / Craft Notes', item.design_notes || '—'],
     ],
     theme: 'grid',
