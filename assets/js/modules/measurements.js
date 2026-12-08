@@ -39,7 +39,7 @@ export async function render(container) {
               <tr>
                 <th>Profile</th>
                 <th>Size</th>
-                <th>Bust (${displayUnit})</th>
+                <th>Chest / Bust (${displayUnit})</th>
                 <th>Waist (${displayUnit})</th>
                 <th>Hip (${displayUnit})</th>
                 <th>Shoulder</th>
@@ -107,8 +107,16 @@ export async function render(container) {
           <div class="col-md-3"><label class="form-label" for="mf-size">Size Label</label><select class="form-select" id="mf-size" name="size_label">${['XS','S','M','L','XL','XXL','Custom'].map((s) => `<option value="${s}" ${s === m?.size_label ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
           <div class="col-md-3"><label class="form-label" for="mf-unit">Stored Unit</label><select class="form-select" id="mf-unit" name="unit"><option value="in" ${m?.unit !== 'cm' ? 'selected' : ''}>Inches (in)</option><option value="cm" ${m?.unit === 'cm' ? 'selected' : ''}>Centimetres (cm)</option></select></div>
         </div>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-1 border-bottom">
+          <span class="small fv-muted">Quick Size Presets (in):</span>
+          <div class="d-flex flex-wrap gap-1">
+            <button type="button" class="fv-btn-secondary fv-btn-sm py-0 px-2" data-ms-preset="womens">Women's M</button>
+            <button type="button" class="fv-btn-secondary fv-btn-sm py-0 px-2" data-ms-preset="mens">Men's M (40)</button>
+            <button type="button" class="fv-btn-secondary fv-btn-sm py-0 px-2" data-ms-preset="boys">Boyswear (32)</button>
+          </div>
+        </div>
         <div class="row g-2">
-          <div class="col-4 col-md-3"><label class="form-label" for="mf-bust">Bust</label><input type="number" step="0.1" class="form-control" id="mf-bust" name="bust" value="${esc(m?.bust ?? 36)}"></div>
+          <div class="col-4 col-md-3"><label class="form-label" for="mf-bust">Chest / Bust</label><input type="number" step="0.1" class="form-control" id="mf-bust" name="bust" value="${esc(m?.bust ?? 36)}"></div>
           <div class="col-4 col-md-3"><label class="form-label" for="mf-waist">Waist</label><input type="number" step="0.1" class="form-control" id="mf-waist" name="waist" value="${esc(m?.waist ?? 29)}"></div>
           <div class="col-4 col-md-3"><label class="form-label" for="mf-hip">Hip</label><input type="number" step="0.1" class="form-control" id="mf-hip" name="hip" value="${esc(m?.hip ?? 39)}"></div>
           <div class="col-4 col-md-3"><label class="form-label" for="mf-shoulder">Shoulder</label><input type="number" step="0.1" class="form-control" id="mf-shoulder" name="shoulder" value="${esc(m?.shoulder ?? 14.5)}"></div>
@@ -146,6 +154,24 @@ export async function render(container) {
           customBox.querySelectorAll('[data-cf-del]').forEach((b) => b.addEventListener('click', () => { customFields.splice(Number(b.dataset.cfDel), 1); renderCustom(); }));
         };
         renderCustom();
+
+        const presets = {
+          womens: { bust: 36, waist: 29, hip: 39, shoulder: 14.5, sleeve: 18, len: 42, neck: 14 },
+          mens:   { bust: 40, waist: 34, hip: 40, shoulder: 18, sleeve: 24.5, len: 30, neck: 15.5 },
+          boys:   { bust: 32, waist: 27, hip: 33, shoulder: 14.5, sleeve: 20, len: 24, neck: 13.5 },
+        };
+        body.querySelectorAll('[data-ms-preset]').forEach((btn) => btn.addEventListener('click', () => {
+          const p = presets[btn.dataset.msPreset];
+          if (!p) return;
+          body.querySelector('#mf-unit').value = 'in';
+          body.querySelector('#mf-bust').value = p.bust;
+          body.querySelector('#mf-waist').value = p.waist;
+          body.querySelector('#mf-hip').value = p.hip;
+          body.querySelector('#mf-shoulder').value = p.shoulder;
+          body.querySelector('#mf-sleeve').value = p.sleeve;
+          body.querySelector('#mf-len').value = p.len;
+          body.querySelector('#mf-neck').value = p.neck;
+        }));
 
         body.querySelector('#mf-add-custom').addEventListener('click', () => {
           customFields.push({ label: '', value: '' });

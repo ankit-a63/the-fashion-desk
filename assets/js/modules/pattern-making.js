@@ -7,6 +7,11 @@ const PATTERN_TEMPLATES = [
   'Kalidar Lehenga Panel Block',
   'Trouser / Salwar Draft Record',
   'Custom Collar & Facing Set',
+  "Men's Classic Shirt & Collar Block",
+  "Men's Kurta & Mandarin Sloper",
+  "Men's Two-Piece Blazer & Lapel Block",
+  "Men's Sherwani / Bandhgala Block",
+  "Men's Flat-Front Trouser Draft",
 ];
 
 export async function render(container) {
