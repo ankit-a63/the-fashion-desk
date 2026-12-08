@@ -22,7 +22,7 @@
 ## Project Folder Structure (`E:\AD`)
 
 - `index.php` — Main XAMPP/PHP entry (3D atelier lock & welcome + 16-module workspace shell)
-- `index.html` — Static entry for Vercel hosting (`vercel.json` + `.vercelignore` + `api/vercel-auth.js` + `assets/js/core/vercel-store.js`)
+- `index.html` — Static entry for Vercel hosting (`vercel.json` + `.vercelignore` + `assets/js/core/vercel-store.js` connected to free **Supabase Cloud PostgreSQL + Storage** via `fashion-desk-api` Edge Function)
 - `setup.php` — Database & environment health check page
 - `config/` — Server-side database configuration (`config.php`, `database.php`)
 - `sql/fashionverse.sql` — Complete MySQL/MariaDB schema and clearly labeled sample starter records
