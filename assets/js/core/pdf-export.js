@@ -281,6 +281,11 @@ export function exportJewelleryPDF(item, profile = {}) {
     doc.addImage(item.dataUrl, 'PNG', 25, 58, 160, 142, undefined, 'FAST');
   }
 
+  const partsList = Array.isArray(item.config?.parts) ? item.config.parts : [];
+  const partsSummary = partsList.length
+    ? `${partsList.length} parts: ${partsList.map((p) => p.type).join(', ')}`
+    : `${item.config?.craft || 'kundan'} · ${item.config?.stoneShape || 'round'}`;
+
   doc.autoTable({
     startY: 208,
     head: [['Specification', 'Detail']],
@@ -288,7 +293,7 @@ export function exportJewelleryPDF(item, profile = {}) {
       ['Category & Placement', `${item.category || ''} (${item.body_part || ''})`],
       ['Metal Finish', `${item.metal_finish || ''} (${item.metal_color || ''})`],
       ['Gemstone & Accent', `${item.gem_color || ''} / ${item.accent_color || ''}`],
-      ['Craft & Stone Cut', `${item.config?.craft || 'kundan'} · ${item.config?.stoneShape || 'round'} · ${item.config?.tiers || 1} tier(s)`],
+      ['3D Assembled Parts', partsSummary],
       ['Estimated Weight', `${Number(item.weight_grams || 0).toFixed(2)} g`],
       ['Estimated Material Cost', `INR ${Number(item.estimated_cost || 0).toFixed(2)}`],
       ['Karigar / Craft Notes', item.design_notes || '—'],

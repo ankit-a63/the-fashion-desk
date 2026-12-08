@@ -3,242 +3,260 @@ import { exportJewelleryPDF } from '../core/pdf-export.js';
 import { svgMarkupToPngDataUrl } from './garment-studio.js';
 
 export const JEWELLERY_CATEGORIES = [
-  { id: 'Choker', body: 'Neck', label: 'Choker (Neck)' },
-  { id: 'Necklace', body: 'Neck', label: 'Rani Haar / Necklace (Neck)' },
-  { id: 'Mangalsutra', body: 'Neck', label: 'Pendant / Mangalsutra (Neck)' },
-  { id: 'Jhumka', body: 'Ear', label: 'Jhumka (Ear)' },
-  { id: 'Chandbali', body: 'Ear', label: 'Chandbali (Ear)' },
-  { id: 'Studs & Drops', body: 'Ear', label: 'Studs & Drops (Ear)' },
-  { id: 'Kangan / Bangles', body: 'Hand', label: 'Kangan / Bangles (Hand)' },
-  { id: 'Bracelet', body: 'Hand', label: 'Bracelet / Cuff (Hand)' },
-  { id: 'Haathphool', body: 'Hand', label: 'Haathphool (Hand)' },
-  { id: 'Finger Ring', body: 'Hand', label: 'Finger Ring (Hand)' },
-  { id: 'Maang Tikka', body: 'Head', label: 'Maang Tikka (Head)' },
-  { id: 'Nath / Nose Ring', body: 'Face', label: 'Nath / Nose Ring (Face)' },
-  { id: 'Kamarbandh', body: 'Waist', label: 'Kamarbandh (Waist)' },
-  { id: 'Payal / Anklet', body: 'Foot', label: 'Payal / Anklet (Foot)' },
+  { id: 'Choker', body: 'Neck', label: 'Choker (Neck)', slots: 13 },
+  { id: 'Necklace', body: 'Neck', label: 'Rani Haar / Necklace (Neck)', slots: 15 },
+  { id: 'Mangalsutra', body: 'Neck', label: 'Pendant / Mangalsutra (Neck)', slots: 13 },
+  { id: 'Jhumka', body: 'Ear', label: 'Jhumka Pair (Ear)', slots: 7 },
+  { id: 'Chandbali', body: 'Ear', label: 'Chandbali Pair (Ear)', slots: 9 },
+  { id: 'Studs & Drops', body: 'Ear', label: 'Studs & Drops Pair (Ear)', slots: 5 },
+  { id: 'Kangan / Bangles', body: 'Hand', label: 'Kangan / Bangles (Hand)', slots: 12 },
+  { id: 'Bracelet', body: 'Hand', label: 'Bracelet / Cuff (Hand)', slots: 11 },
+  { id: 'Haathphool', body: 'Hand', label: 'Haathphool (Hand)', slots: 9 },
+  { id: 'Finger Ring', body: 'Hand', label: 'Finger Ring (Hand)', slots: 7 },
+  { id: 'Maang Tikka', body: 'Head', label: 'Maang Tikka (Head)', slots: 7 },
+  { id: 'Nath / Nose Ring', body: 'Face', label: 'Nath / Nose Ring (Face)', slots: 7 },
+  { id: 'Kamarbandh', body: 'Waist', label: 'Kamarbandh (Waist)', slots: 13 },
+  { id: 'Payal / Anklet', body: 'Foot', label: 'Payal / Anklet (Foot)', slots: 11 },
+];
+
+export const PART_CATALOG = [
+  { type: 'pearl', label: 'Moti (Pearl)', weight: 0.8, cost: 120, defaultColor: '#FAF7F0', desc: 'Lustrous round pearl bead' },
+  { type: 'gem', label: 'Faceted Gem', weight: 1.2, cost: 450, defaultColor: '#9E2438', desc: 'Cut gemstone with gold prongs' },
+  { type: 'kundan', label: 'Kundan Polki', weight: 1.8, cost: 680, defaultColor: '#F4ECDA', desc: 'Uncut foil stone in gold bezel' },
+  { type: 'gold-bead', label: 'Gold Spacer Bead', weight: 1.4, cost: 520, defaultColor: '#D4AF72', desc: 'Textured metallic gold bead' },
+  { type: 'drop', label: 'Teardrop Charm', weight: 1.1, cost: 340, defaultColor: '#FAF7F0', desc: 'Hanging pear drop with jump ring' },
+  { type: 'ghungroo', label: 'Ghungroo Bell', weight: 0.9, cost: 180, defaultColor: '#D4AF72', desc: 'Miniature swaying metallic bell' },
+  { type: 'jhumka-bell', label: 'Jhumka Dome', weight: 4.5, cost: 1450, defaultColor: '#D4AF72', desc: 'Sculpted hollow bell dome' },
+  { type: 'medallion', label: 'Centre Medallion', weight: 5.2, cost: 1850, defaultColor: '#9E2438', desc: 'Statement pendant with halo' },
+  { type: 'black-bead', label: 'Black Onyx Bead', weight: 0.5, cost: 60, defaultColor: '#1B1A1C', desc: 'Glossy black mangalsutra bead' },
 ];
 
 const METAL_FINISHES = [
-  { name: '22K Yellow Gold', hex: '#D4AF72' },
-  { name: 'Rose Gold', hex: '#DDA7AC' },
-  { name: 'Antique Brass', hex: '#B68F4C' },
-  { name: 'Oxidised Silver', hex: '#B9C0C8' },
-  { name: 'Platinum / White Gold', hex: '#E6E9EE' },
+  { name: '22K Yellow Gold', hex: '#D4AF72', roughness: 0.22, metalness: 0.88 },
+  { name: 'Rose Gold', hex: '#DDA7AC', roughness: 0.24, metalness: 0.86 },
+  { name: 'Antique Brass', hex: '#B68F4C', roughness: 0.34, metalness: 0.78 },
+  { name: 'Oxidised Silver', hex: '#AEB6C2', roughness: 0.36, metalness: 0.82 },
+  { name: 'Platinum / White Gold', hex: '#E8ECF2', roughness: 0.16, metalness: 0.92 },
 ];
 
 const GEM_PRESETS = [
+  { name: 'Pearl Ivory', hex: '#FAF7F0' },
   { name: 'Ruby', hex: '#9E2438' },
   { name: 'Emerald', hex: '#1E6F4E' },
   { name: 'Sapphire', hex: '#23468C' },
   { name: 'Kundan Polki', hex: '#F4ECDA' },
-  { name: 'Pearl', hex: '#FAF7F0' },
   { name: 'Turquoise', hex: '#2E8C8E' },
   { name: 'Amethyst', hex: '#6E4487' },
-  { name: 'Onyx', hex: '#222024' },
+  { name: 'Black Onyx', hex: '#1B1A1C' },
 ];
 
-function drawStone(cx, cy, r, shape, gemColor, metalColor, strokeWidth = 1.6) {
-  if (shape === 'teardrop') {
-    return `<path d="M ${cx} ${cy - r * 1.25} Q ${cx + r * 1.05} ${cy + r * 0.2} ${cx} ${cy + r * 1.15} Q ${cx - r * 1.05} ${cy + r * 0.2} ${cx} ${cy - r * 1.25} Z" fill="${esc(gemColor)}" stroke="${esc(metalColor)}" stroke-width="${strokeWidth}"/>`;
+function getBaseCurvePoints(category, slotCount = 13) {
+  const pts = [];
+  if (category === 'Choker' || category === 'Necklace' || category === 'Mangalsutra') {
+    const yDip = category === 'Choker' ? 0.52 : (category === 'Mangalsutra' ? 0.95 : 1.15);
+    const xSpread = category === 'Choker' ? 1.32 : 1.48;
+    for (let i = 0; i < slotCount; i++) {
+      const t = (i / Math.max(1, slotCount - 1)) * 2 - 1; // -1 to 1
+      const x = t * xSpread;
+      const y = 0.78 - (1 - t * t) * yDip;
+      const z = (1 - Math.abs(t)) * 0.42;
+      pts.push({ x, y, z, rotZ: -t * 0.45, isCenter: i === Math.floor(slotCount / 2) });
+    }
+    return pts;
   }
-  if (shape === 'marquise') {
-    return `<path d="M ${cx} ${cy - r * 1.3} Q ${cx + r * 0.85} ${cy} ${cx} ${cy + r * 1.3} Q ${cx - r * 0.85} ${cy} ${cx} ${cy - r * 1.3} Z" fill="${esc(gemColor)}" stroke="${esc(metalColor)}" stroke-width="${strokeWidth}"/>`;
+  if (category === 'Jhumka' || category === 'Chandbali' || category === 'Studs & Drops') {
+    // Left earring chain of slots (mirrored automatically for Right!)
+    for (let i = 0; i < slotCount; i++) {
+      const frac = i / Math.max(1, slotCount - 1);
+      pts.push({ x: -0.95, y: 0.88 - frac * 1.65, z: 0, rotZ: 0, isCenter: i === 2, mirrorX: 0.95 });
+    }
+    return pts;
   }
-  if (shape === 'square') {
-    return `<rect x="${cx - r * 0.85}" y="${cy - r * 0.85}" width="${r * 1.7}" height="${r * 1.7}" rx="2" fill="${esc(gemColor)}" stroke="${esc(metalColor)}" stroke-width="${strokeWidth}"/>`;
+  if (category === 'Kangan / Bangles' || category === 'Bracelet') {
+    const r = 1.22;
+    for (let i = 0; i < slotCount; i++) {
+      const ang = (i / slotCount) * Math.PI * 2;
+      pts.push({ x: Math.cos(ang) * r, y: 0.05 + Math.sin(ang) * 0.34, z: Math.sin(ang) * r, rotZ: 0, isCenter: i === 0 });
+    }
+    return pts;
   }
-  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${esc(gemColor)}" stroke="${esc(metalColor)}" stroke-width="${strokeWidth}"/>`;
+  if (category === 'Haathphool') {
+    // Wrist row (0..4), palm center (5), finger tips (6..8)
+    const preset = [
+      { x: -0.9, y: -0.95, z: 0.1 }, { x: -0.45, y: -0.98, z: 0.15 }, { x: 0, y: -1.0, z: 0.18 },
+      { x: 0.45, y: -0.98, z: 0.15 }, { x: 0.9, y: -0.95, z: 0.1 },
+      { x: 0, y: -0.15, z: 0.25, isCenter: true },
+      { x: -0.58, y: 0.85, z: 0.12 }, { x: 0, y: 1.05, z: 0.12 }, { x: 0.58, y: 0.82, z: 0.12 },
+    ];
+    return preset.slice(0, slotCount);
+  }
+  if (category === 'Finger Ring') {
+    const r = 0.88;
+    for (let i = 0; i < slotCount; i++) {
+      const ang = Math.PI * 0.5 + ((i - Math.floor(slotCount / 2)) * 0.38);
+      pts.push({ x: Math.cos(ang) * r, y: Math.sin(ang) * r, z: 0, rotZ: ang - Math.PI / 2, isCenter: i === Math.floor(slotCount / 2) });
+    }
+    return pts;
+  }
+  if (category === 'Maang Tikka') {
+    for (let i = 0; i < slotCount; i++) {
+      const frac = i / Math.max(1, slotCount - 1);
+      pts.push({ x: 0, y: 1.25 - frac * 2.1, z: frac * 0.15, rotZ: 0, isCenter: i >= slotCount - 2 });
+    }
+    return pts;
+  }
+  if (category === 'Nath / Nose Ring') {
+    const r = 0.92;
+    for (let i = 0; i < slotCount; i++) {
+      const ang = -Math.PI * 0.25 - (i / Math.max(1, slotCount - 1)) * Math.PI * 0.75;
+      pts.push({ x: Math.cos(ang) * r, y: Math.sin(ang) * r, z: 0.05, rotZ: 0, isCenter: i === Math.floor(slotCount / 2) });
+    }
+    return pts;
+  }
+  // Kamarbandh / Payal
+  for (let i = 0; i < slotCount; i++) {
+    const t = (i / Math.max(1, slotCount - 1)) * 2 - 1;
+    pts.push({ x: t * 1.55, y: 0.45 - (1 - t * t) * 0.65, z: (1 - Math.abs(t)) * 0.35, rotZ: -t * 0.3, isCenter: i === Math.floor(slotCount / 2) });
+  }
+  return pts;
 }
 
-function drawPearlDrops(points, accentColor, metalColor, enabled) {
-  if (!enabled) return '';
-  return points.map(([x, y, len = 12]) => `
-    <line x1="${x}" y1="${y}" x2="${x}" y2="${y + len}" stroke="${esc(metalColor)}" stroke-width="1.1"/>
-    <circle cx="${x}" cy="${y + len + 3.5}" r="3.8" fill="${esc(accentColor)}" stroke="${esc(metalColor)}" stroke-width="0.9"/>
-  `).join('');
+export function buildDefaultParts(category, metalColor, gemColor, accentColor) {
+  if (category === 'Mangalsutra') {
+    return [
+      { id: 'p1', type: 'black-bead', color: '#1B1A1C', scale: 0.9, dropLen: 0 },
+      { id: 'p2', type: 'black-bead', color: '#1B1A1C', scale: 0.9, dropLen: 0 },
+      { id: 'p3', type: 'gold-bead', color: metalColor, scale: 1.0, dropLen: 0 },
+      { id: 'p4', type: 'black-bead', color: '#1B1A1C', scale: 0.9, dropLen: 0 },
+      { id: 'p5', type: 'pearl', color: accentColor, scale: 1.0, dropLen: 0 },
+      { id: 'p6', type: 'medallion', color: gemColor, scale: 1.15, dropLen: 0.18 },
+      { id: 'p7', type: 'pearl', color: accentColor, scale: 1.0, dropLen: 0 },
+      { id: 'p8', type: 'black-bead', color: '#1B1A1C', scale: 0.9, dropLen: 0 },
+      { id: 'p9', type: 'gold-bead', color: metalColor, scale: 1.0, dropLen: 0 },
+      { id: 'p10', type: 'black-bead', color: '#1B1A1C', scale: 0.9, dropLen: 0 },
+      { id: 'p11', type: 'black-bead', color: '#1B1A1C', scale: 0.9, dropLen: 0 },
+    ];
+  }
+  if (category === 'Jhumka') {
+    return [
+      { id: 'p1', type: 'kundan', color: gemColor, scale: 1.1, dropLen: 0 },
+      { id: 'p2', type: 'gold-bead', color: metalColor, scale: 0.85, dropLen: 0 },
+      { id: 'p3', type: 'jhumka-bell', color: metalColor, scale: 1.15, dropLen: 0 },
+      { id: 'p4', type: 'pearl', color: accentColor, scale: 0.9, dropLen: 0.15 },
+      { id: 'p5', type: 'ghungroo', color: metalColor, scale: 0.95, dropLen: 0.18 },
+    ];
+  }
+  if (category === 'Chandbali' || category === 'Studs & Drops') {
+    return [
+      { id: 'p1', type: 'gem', color: gemColor, scale: 1.05, dropLen: 0 },
+      { id: 'p2', type: 'medallion', color: gemColor, scale: 1.1, dropLen: 0 },
+      { id: 'p3', type: 'pearl', color: accentColor, scale: 0.85, dropLen: 0.15 },
+      { id: 'p4', type: 'drop', color: accentColor, scale: 1.0, dropLen: 0.22 },
+    ];
+  }
+  if (category === 'Kangan / Bangles' || category === 'Bracelet') {
+    const arr = [];
+    for (let i = 0; i < 10; i++) {
+      arr.push({
+        id: 'p' + (i + 1),
+        type: i % 2 === 0 ? 'kundan' : 'gem',
+        color: i % 2 === 0 ? accentColor : gemColor,
+        scale: 1.0,
+        dropLen: 0,
+      });
+    }
+    return arr;
+  }
+  if (category === 'Haathphool') {
+    return [
+      { id: 'p1', type: 'pearl', color: accentColor, scale: 0.9, dropLen: 0 },
+      { id: 'p2', type: 'kundan', color: gemColor, scale: 0.95, dropLen: 0 },
+      { id: 'p3', type: 'gold-bead', color: metalColor, scale: 1.0, dropLen: 0 },
+      { id: 'p4', type: 'kundan', color: gemColor, scale: 0.95, dropLen: 0 },
+      { id: 'p5', type: 'pearl', color: accentColor, scale: 0.9, dropLen: 0 },
+      { id: 'p6', type: 'medallion', color: gemColor, scale: 1.25, dropLen: 0 },
+      { id: 'p7', type: 'gem', color: gemColor, scale: 0.9, dropLen: 0 },
+      { id: 'p8', type: 'kundan', color: accentColor, scale: 1.0, dropLen: 0 },
+      { id: 'p9', type: 'gem', color: gemColor, scale: 0.9, dropLen: 0 },
+    ];
+  }
+  if (category === 'Finger Ring') {
+    return [
+      { id: 'p1', type: 'pearl', color: accentColor, scale: 0.75, dropLen: 0 },
+      { id: 'p2', type: 'gem', color: gemColor, scale: 1.35, dropLen: 0 },
+      { id: 'p3', type: 'pearl', color: accentColor, scale: 0.75, dropLen: 0 },
+    ];
+  }
+  if (category === 'Maang Tikka' || category === 'Nath / Nose Ring') {
+    return [
+      { id: 'p1', type: 'pearl', color: accentColor, scale: 0.8, dropLen: 0 },
+      { id: 'p2', type: 'gold-bead', color: metalColor, scale: 0.85, dropLen: 0 },
+      { id: 'p3', type: 'pearl', color: accentColor, scale: 0.8, dropLen: 0 },
+      { id: 'p4', type: 'medallion', color: gemColor, scale: 1.15, dropLen: 0.14 },
+      { id: 'p5', type: 'drop', color: accentColor, scale: 1.0, dropLen: 0.18 },
+    ];
+  }
+  // Choker / Necklace / Kamarbandh / Payal
+  return [
+    { id: 'p1', type: 'pearl', color: accentColor, scale: 0.95, dropLen: 0 },
+    { id: 'p2', type: 'kundan', color: gemColor, scale: 1.0, dropLen: 0.1 },
+    { id: 'p3', type: 'pearl', color: accentColor, scale: 0.95, dropLen: 0 },
+    { id: 'p4', type: 'gem', color: gemColor, scale: 1.05, dropLen: 0.12 },
+    { id: 'p5', type: 'gold-bead', color: metalColor, scale: 1.0, dropLen: 0 },
+    { id: 'p6', type: 'medallion', color: gemColor, scale: 1.25, dropLen: 0.18 },
+    { id: 'p7', type: 'gold-bead', color: metalColor, scale: 1.0, dropLen: 0 },
+    { id: 'p8', type: 'gem', color: gemColor, scale: 1.05, dropLen: 0.12 },
+    { id: 'p9', type: 'pearl', color: accentColor, scale: 0.95, dropLen: 0 },
+    { id: 'p10', type: 'kundan', color: gemColor, scale: 1.0, dropLen: 0.1 },
+    { id: 'p11', type: 'pearl', color: accentColor, scale: 0.95, dropLen: 0 },
+  ];
 }
 
+// 2D SVG Fallback (for WebGL-disabled environments & Lookbook SVG compatibility)
 export function renderJewellerySVG(item) {
   const cat = item.category || 'Choker';
   const metal = item.metal_color || '#D4AF72';
   const gem = item.gem_color || '#9E2438';
   const accent = item.accent_color || '#FAF7F0';
-  const cfg = item.config || {};
-  const shape = cfg.stoneShape || 'round';
-  const craft = cfg.craft || 'kundan';
-  const tiers = Math.max(1, Math.min(3, Number(cfg.tiers || 2)));
-  const drops = cfg.pearlDrops !== false;
-  const scale = Number(cfg.stoneScale || 1.0);
-  const rBase = 7 * scale;
+  const parts = Array.isArray(item.config?.parts) ? item.config.parts : buildDefaultParts(cat, metal, gem, accent);
+  const pts = getBaseCurvePoints(cat, Math.max(parts.length, 5));
 
   let art = '';
-
-  if (cat === 'Choker' || cat === 'Necklace' || cat === 'Mangalsutra') {
-    const isChoker = cat === 'Choker';
-    const isMangal = cat === 'Mangalsutra';
-    const baseY = isChoker ? 165 : 195;
-    // Neck silhouette guide
-    art += `<path d="M120 40 Q140 85 112 125 Q80 155 55 180 M240 40 Q220 85 248 125 Q280 155 305 180" fill="none" stroke="rgba(212,175,114,0.22)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
-
-    for (let t = 0; t < tiers; t++) {
-      const yDrop = baseY + t * (isChoker ? 26 : 38);
-      const xSpan = isChoker ? 85 : 95 + t * 14;
-      const chainD = `M ${180 - xSpan} 118 Q 180 ${yDrop} ${180 + xSpan} 118`;
-      art += `<path d="${chainD}" fill="none" stroke="${esc(metal)}" stroke-width="${isMangal ? 2.2 : 4.2}"/>`;
-      if (isMangal && t === 0) {
-        for (let k = -4; k <= 4; k++) {
-          if (k === 0) continue;
-          const bx = 180 + k * 16;
-          const by = 118 + (1 - (k * k) / 25) * (yDrop - 150);
-          art += `<circle cx="${bx}" cy="${by}" r="3.2" fill="#181614" stroke="${esc(metal)}" stroke-width="0.9"/>`;
-        }
-      } else {
-        const count = isChoker ? 7 : 9;
-        for (let i = 0; i < count; i++) {
-          const frac = (i / (count - 1)) * 2 - 1; // -1 to 1
-          const px = 180 + frac * (xSpan * 0.72);
-          const py = 118 + (1 - frac * frac) * ((yDrop - 118) * 0.56);
-          art += `<circle cx="${px}" cy="${py}" r="${rBase * 1.15}" fill="${esc(metal)}" fill-opacity="0.25" stroke="${esc(metal)}" stroke-width="1.4"/>`;
-          art += drawStone(px, py, rBase * 0.72, shape, i % 2 === 0 ? gem : accent, metal, 1.2);
-        }
-      }
-    }
-
-    // Central Statement Pendant
-    const py = baseY + (tiers - 1) * (isChoker ? 20 : 28) - 18;
-    art += `<circle cx="180" cy="${py}" r="${18 * scale}" fill="${esc(craft === 'meenakari' ? accent : metal)}" fill-opacity="0.22" stroke="${esc(metal)}" stroke-width="2.2"/>`;
-    art += drawStone(180, py, 10 * scale, shape, gem, metal, 1.8);
-    if (drops) {
-      const dropPts = [[164, py + 12, 12], [180, py + 16, 17], [196, py + 12, 12]];
-      if (isChoker) {
-        for (let dx = -60; dx <= 60; dx += 20) dropPts.push([180 + dx, baseY - 22, 10]);
-      }
-      art += drawPearlDrops(dropPts, accent, metal, true);
-    }
-  } else if (cat === 'Jhumka' || cat === 'Chandbali' || cat === 'Studs & Drops') {
-    const drawPair = (cx) => {
-      let p = '';
-      // Ear Stud Top
-      p += `<circle cx="${cx}" cy="95" r="${14 * scale}" fill="${esc(metal)}" fill-opacity="0.25" stroke="${esc(metal)}" stroke-width="2"/>`;
-      p += drawStone(cx, 95, 8 * scale, shape, gem, metal, 1.4);
-
-      if (cat === 'Jhumka') {
-        p += `<path d="M ${cx - 32} 175 Q ${cx} 118 ${cx + 32} 175 Z" fill="${esc(metal)}" fill-opacity="0.22" stroke="${esc(metal)}" stroke-width="2.2"/>`;
-        p += `<line x1="${cx - 24}" y1="158" x2="${cx + 24}" y2="158" stroke="${esc(metal)}" stroke-width="1.6"/>`;
-        p += drawStone(cx - 14, 166, 4.2 * scale, 'round', gem, metal, 1);
-        p += drawStone(cx, 166, 4.5 * scale, 'round', accent, metal, 1);
-        p += drawStone(cx + 14, 166, 4.2 * scale, 'round', gem, metal, 1);
-        if (tiers >= 2) p += drawStone(cx, 144, 5 * scale, shape, gem, metal, 1.2);
-        p += drawPearlDrops([[cx - 28, 175, 14], [cx - 14, 175, 18], [cx, 175, 22], [cx + 14, 175, 18], [cx + 28, 175, 14]], accent, metal, drops);
-      } else if (cat === 'Chandbali') {
-        p += `<path d="M ${cx - 34} 135 A 36 36 0 1 0 ${cx + 34} 135 A 26 26 0 1 1 ${cx - 34} 135 Z" fill="${esc(metal)}" fill-opacity="0.3" stroke="${esc(metal)}" stroke-width="2.2"/>`;
-        p += drawStone(cx, 145, 9 * scale, shape, gem, metal, 1.5);
-        p += drawStone(cx - 22, 168, 4.5 * scale, 'round', accent, metal, 1);
-        p += drawStone(cx + 22, 168, 4.5 * scale, 'round', accent, metal, 1);
-        p += drawPearlDrops([[cx - 24, 188, 14], [cx, 194, 20], [cx + 24, 188, 14]], accent, metal, drops);
-      } else {
-        if (tiers >= 2) {
-          p += `<line x1="${cx}" y1="110" x2="${cx}" y2="128" stroke="${esc(metal)}" stroke-width="2"/>`;
-          p += drawStone(cx, 148, 14 * scale, shape, gem, metal, 2);
-        }
-        if (tiers >= 3) {
-          p += `<line x1="${cx}" y1="164" x2="${cx}" y2="180" stroke="${esc(metal)}" stroke-width="1.6"/>`;
-          p += drawStone(cx, 194, 9 * scale, 'teardrop', accent, metal, 1.4);
-        }
-        p += drawPearlDrops([[cx, tiers >= 3 ? 204 : 164, 14]], accent, metal, drops);
-      }
-      return p;
-    };
-    art += drawPair(112) + drawPair(248);
-  } else if (cat === 'Kangan / Bangles' || cat === 'Bracelet') {
-    const count = cat === 'Kangan / Bangles' ? tiers : 1;
-    for (let b = 0; b < count; b++) {
-      const yOff = 135 + b * 44;
-      art += `<ellipse cx="180" cy="${yOff}" rx="96" ry="34" fill="none" stroke="${esc(metal)}" stroke-width="${cat === 'Bracelet' ? 8 : 11}"/>`;
-      art += `<ellipse cx="180" cy="${yOff}" rx="96" ry="34" fill="none" stroke="${esc(accent)}" stroke-width="1.2" stroke-dasharray="3 5"/>`;
-      for (let i = -3; i <= 3; i++) {
-        const bx = 180 + i * 24;
-        const by = yOff + Math.sqrt(Math.max(0, 1 - Math.pow((bx - 180) / 96, 2))) * 34;
-        art += drawStone(bx, by, 5.2 * scale, shape, i % 2 === 0 ? gem : accent, metal, 1.2);
-      }
-    }
-    if (cat === 'Bracelet' && drops) {
-      art += drawPearlDrops([[140, 172, 12], [180, 174, 15], [220, 172, 12]], accent, metal, true);
-    }
-  } else if (cat === 'Haathphool') {
-    // Hand silhouette guide + Wrist Band + Palm Lotus + Finger Ring Chains
-    art += `<path d="M125 270 L130 190 L118 115 M152 180 L152 80 M180 175 L182 65 M208 182 L212 85 M235 270 L228 195 L252 135" fill="none" stroke="rgba(212,175,114,0.22)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
-    // Wrist band
-    art += `<rect x="120" y="255" width="120" height="16" rx="6" fill="${esc(metal)}" fill-opacity="0.3" stroke="${esc(metal)}" stroke-width="2"/>`;
-    // Central Palm Medallion
-    art += `<line x1="180" y1="255" x2="180" y2="210" stroke="${esc(metal)}" stroke-width="2"/>`;
-    art += `<circle cx="180" cy="195" r="${20 * scale}" fill="${esc(metal)}" fill-opacity="0.25" stroke="${esc(metal)}" stroke-width="2"/>`;
-    art += drawStone(180, 195, 10 * scale, shape, gem, metal, 1.5);
-    // Finger Chains & Rings
-    const fingers = tiers === 1 ? [[180, 115]] : (tiers === 2 ? [[152, 120], [208, 122]] : [[152, 120], [180, 110], [208, 122]]);
-    fingers.forEach(([fx, fy]) => {
-      art += `<line x1="180" y1="176" x2="${fx}" y2="${fy}" stroke="${esc(metal)}" stroke-width="1.6" stroke-dasharray="3 2"/>`;
-      art += `<ellipse cx="${fx}" cy="${fy}" rx="12" ry="7" fill="none" stroke="${esc(metal)}" stroke-width="2"/>`;
-      art += drawStone(fx, fy - 4, 5 * scale, shape, gem, metal, 1.1);
-    });
-    if (drops) art += drawPearlDrops([[145, 271, 10], [180, 271, 12], [215, 271, 10]], accent, metal, true);
+  if (cat === 'Kangan / Bangles' || cat === 'Bracelet') {
+    art += `<ellipse cx="180" cy="165" rx="95" ry="42" fill="none" stroke="${esc(metal)}" stroke-width="10"/>`;
   } else if (cat === 'Finger Ring') {
-    art += `<ellipse cx="180" cy="195" rx="68" ry="68" fill="none" stroke="${esc(metal)}" stroke-width="10"/>`;
-    art += `<ellipse cx="180" cy="195" rx="68" ry="68" fill="none" stroke="${esc(accent)}" stroke-width="1.2" stroke-dasharray="4 4"/>`;
-    art += `<circle cx="180" cy="118" r="${24 * scale}" fill="${esc(metal)}" fill-opacity="0.28" stroke="${esc(metal)}" stroke-width="2.2"/>`;
-    art += drawStone(180, 118, 14 * scale, shape, gem, metal, 1.8);
-    if (tiers >= 2) {
-      for (let a = 0; a < 8; a++) {
-        const ang = (a / 8) * Math.PI * 2;
-        art += `<circle cx="${180 + Math.cos(ang) * 20 * scale}" cy="${118 + Math.sin(ang) * 20 * scale}" r="3.4" fill="${esc(accent)}" stroke="${esc(metal)}" stroke-width="0.8"/>`;
-      }
-    }
-  } else if (cat === 'Maang Tikka') {
-    art += `<line x1="180" y1="55" x2="180" y2="155" stroke="${esc(metal)}" stroke-width="2.6" stroke-dasharray="4 3"/>`;
-    if (tiers >= 2) {
-      art += `<path d="M 85 120 Q 135 165 180 155 Q 225 165 275 120" fill="none" stroke="${esc(metal)}" stroke-width="2"/>`;
-    }
-    art += `<circle cx="180" cy="188" r="${26 * scale}" fill="${esc(metal)}" fill-opacity="0.24" stroke="${esc(metal)}" stroke-width="2.2"/>`;
-    art += drawStone(180, 188, 13 * scale, shape, gem, metal, 1.6);
-    art += drawPearlDrops([[160, 210, 12], [180, 215, 16], [200, 210, 12]], accent, metal, drops);
-  } else if (cat === 'Nath / Nose Ring') {
-    art += `<circle cx="155" cy="180" r="64" fill="none" stroke="${esc(metal)}" stroke-width="4.5"/>`;
-    art += `<path d="M 205 140 Q 250 110 295 145" fill="none" stroke="${esc(metal)}" stroke-width="1.8" stroke-dasharray="3 3"/>`;
-    art += drawStone(155, 244, 9 * scale, shape, gem, metal, 1.6);
-    art += drawStone(136, 238, 6 * scale, 'round', accent, metal, 1.1);
-    art += drawStone(174, 238, 6 * scale, 'round', accent, metal, 1.1);
-    art += drawPearlDrops([[155, 253, 14]], accent, metal, drops);
-  } else if (cat === 'Kamarbandh') {
-    art += `<path d="M 48 135 Q 180 185 312 135" fill="none" stroke="${esc(metal)}" stroke-width="8"/>`;
-    for (let i = -4; i <= 4; i++) {
-      const kx = 180 + i * 28;
-      const ky = 135 + (1 - (i * i) / 20) * 28;
-      art += drawStone(kx, ky, (i === 0 ? 11 : 6.5) * scale, shape, i % 2 === 0 ? gem : accent, metal, 1.3);
-    }
-    if (tiers >= 2) {
-      art += `<path d="M 75 150 Q 180 230 285 150" fill="none" stroke="${esc(metal)}" stroke-width="2.4" stroke-dasharray="4 3"/>`;
-    }
-    art += drawPearlDrops([[120, 168, 16], [150, 178, 20], [180, 184, 24], [210, 178, 20], [240, 168, 16]], accent, metal, drops);
+    art += `<circle cx="180" cy="170" r="65" fill="none" stroke="${esc(metal)}" stroke-width="9"/>`;
   } else {
-    // Payal / Anklet pair
-    [135, 210].forEach((ay) => {
-      art += `<path d="M 64 ${ay} Q 180 ${ay + 42} 296 ${ay}" fill="none" stroke="${esc(metal)}" stroke-width="5"/>`;
-      for (let x = 84; x <= 276; x += 32) {
-        const frac = (x - 180) / 116;
-        const y = ay + (1 - frac * frac) * 22;
-        art += drawStone(x, y, 5 * scale, shape, x === 180 ? gem : accent, metal, 1.1);
-        if (drops) art += `<circle cx="${x}" cy="${y + 12}" r="3.4" fill="${esc(metal)}" stroke="${esc(accent)}" stroke-width="0.8"/>`;
-      }
-    });
+    art += `<path d="M 70 110 Q 180 230 290 110" fill="none" stroke="${esc(metal)}" stroke-width="4"/>`;
   }
+
+  parts.forEach((p, idx) => {
+    const slot = pts[idx % pts.length];
+    const sx = 180 + slot.x * 75;
+    const sy = 165 - slot.y * 75;
+    const r = (p.type === 'medallion' || p.type === 'jhumka-bell' ? 14 : 8) * Number(p.scale || 1);
+    art += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${r.toFixed(1)}" fill="${esc(p.color || gem)}" stroke="${esc(metal)}" stroke-width="2"/>`;
+    if (p.dropLen > 0) {
+      art += `<line x1="${sx.toFixed(1)}" y1="${(sy + r).toFixed(1)}" x2="${sx.toFixed(1)}" y2="${(sy + r + 14).toFixed(1)}" stroke="${esc(metal)}" stroke-width="1.2"/>`;
+      art += `<circle cx="${sx.toFixed(1)}" cy="${(sy + r + 17).toFixed(1)}" r="4" fill="${esc(accent)}" stroke="${esc(metal)}" stroke-width="0.9"/>`;
+    }
+  });
 
   return `<svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(cat)} jewellery illustration">
     <rect x="0" y="0" width="360" height="320" fill="#171411"/>
     <rect x="10" y="10" width="340" height="300" fill="none" stroke="rgba(212,175,114,0.28)" stroke-width="1"/>
     ${art}
-    <text x="20" y="30" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#D4AF72">${esc(cat.toUpperCase())} · ${esc((item.body_part || '').toUpperCase())}</text>
+    <text x="20" y="30" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#D4AF72">${esc(cat.toUpperCase())} · ${parts.length} PARTS</text>
   </svg>`;
+}
+
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+  } catch {
+    return false;
+  }
 }
 
 export async function render(container) {
@@ -246,6 +264,10 @@ export async function render(container) {
   let collections = [];
   let profile = {};
   let filterBody = 'All';
+  let selectedPartIdx = -1;
+  let autoRotate = true;
+  let animId = null;
+  let renderer = null;
 
   try {
     const [jRes, cRes, pRes] = await Promise.all([
@@ -260,34 +282,45 @@ export async function render(container) {
     toast(err.message, 'error');
   }
 
+  const first = items[0];
+  const initCat = first?.category || 'Choker';
+  const initMetal = first?.metal_color || '#D4AF72';
+  const initGem = first?.gem_color || '#9E2438';
+  const initAccent = first?.accent_color || '#FAF7F0';
+
   const active = {
-    id: items[0]?.id || null,
-    style_code: items[0]?.style_code || 'FV-JW-001',
-    title: items[0]?.title || 'New Bridal Jewellery Piece',
-    category: items[0]?.category || 'Choker',
-    body_part: items[0]?.body_part || 'Neck',
-    collection_id: items[0]?.collection_id || '',
-    status: items[0]?.status || 'Draft',
-    metal_finish: items[0]?.metal_finish || '22K Yellow Gold',
-    metal_color: items[0]?.metal_color || '#D4AF72',
-    gem_color: items[0]?.gem_color || '#9E2438',
-    accent_color: items[0]?.accent_color || '#FAF7F0',
-    weight_grams: items[0]?.weight_grams ?? 45,
-    estimated_cost: items[0]?.estimated_cost ?? 12500,
-    config: items[0]?.config || { craft: 'kundan', stoneShape: 'teardrop', tiers: 2, pearlDrops: true, stoneScale: 1.0 },
-    design_notes: items[0]?.design_notes || '',
-    version_number: items[0]?.version_number || 1,
-    version_history: items[0]?.version_history || [],
+    id: first?.id || null,
+    style_code: first?.style_code || 'FV-JW-001',
+    title: first?.title || 'Royal Kundan Choker',
+    category: initCat,
+    body_part: first?.body_part || 'Neck',
+    collection_id: first?.collection_id || '',
+    status: first?.status || 'Draft',
+    metal_finish: first?.metal_finish || '22K Yellow Gold',
+    metal_color: initMetal,
+    gem_color: initGem,
+    accent_color: initAccent,
+    weight_grams: first?.weight_grams ?? 42,
+    estimated_cost: first?.estimated_cost ?? 11200,
+    config: {
+      ...(first?.config || {}),
+      parts: Array.isArray(first?.config?.parts) && first.config.parts.length
+        ? JSON.parse(JSON.stringify(first.config.parts))
+        : buildDefaultParts(initCat, initMetal, initGem, initAccent),
+    },
+    design_notes: first?.design_notes || '',
+    version_number: first?.version_number || 1,
+    version_history: first?.version_history || [],
   };
 
   container.innerHTML = `
     <div class="fv-page-head">
       <div>
-        <div class="fv-eyebrow">Neck, Ear, Hand, Head, Waist &amp; Foot Jewellery Atelier</div>
-        <h1 class="fv-page-title">Jewellery Design Studio</h1>
+        <div class="fv-eyebrow">Interactive 3D Kaarigar Workbench — Assemble Every Moti, Gem &amp; Bell</div>
+        <h1 class="fv-page-title">3D Jewellery Design Studio</h1>
       </div>
       <div class="d-flex flex-wrap gap-2">
-        <button type="button" class="fv-btn-secondary fv-btn-sm" id="jw-new-btn"><i data-lucide="plus"></i><span>New Piece</span></button>
+        <button type="button" class="fv-btn-secondary fv-btn-sm" id="jw-new-btn"><i data-lucide="plus"></i><span>New Empty Piece</span></button>
         <button type="button" class="fv-btn-secondary fv-btn-sm" id="jw-ver-btn"><i data-lucide="git-branch"></i><span>Save New Version</span></button>
         <button type="button" class="fv-btn-primary fv-btn-sm" id="jw-save-btn"><i data-lucide="save"></i><span>Save Design</span></button>
         <button type="button" class="fv-btn-rose fv-btn-sm" id="jw-pdf-btn"><i data-lucide="file-down"></i><span>Spec Sheet PDF</span></button>
@@ -295,49 +328,98 @@ export async function render(container) {
     </div>
 
     <div class="row g-3">
-      <!-- Left: Saved Pieces & Body Filter -->
-      <div class="col-lg-3">
+      <!-- Left: Saved Pieces + 3D Component Tray -->
+      <div class="col-lg-3 vstack gap-3">
+        <!-- 3D Component Tray ("Ek-Ek Samaan Jodein") -->
         <div class="fv-card">
           <div class="fv-card-header py-2">
-            <strong class="small text-uppercase">Saved Pieces (${items.length})</strong>
+            <strong class="small text-uppercase" style="color:var(--fv-gold);">1. Add 3D Parts (One by One)</strong>
           </div>
-          <div class="p-2 border-bottom d-flex flex-wrap gap-1" id="jw-body-filters">
+          <div class="fv-card-body p-2">
+            <div class="row g-1">
+              ${PART_CATALOG.map((part) => `
+                <div class="col-6">
+                  <button type="button" class="fv-btn-secondary fv-btn-sm w-100 justify-content-start text-start py-1 px-2" data-add-part="${part.type}" title="${esc(part.desc)}">
+                    <span class="fv-swatch" style="width:11px;height:11px;background:${part.defaultColor};"></span>
+                    <span class="text-truncate" style="font-size:0.74rem;">+ ${esc(part.label)}</span>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="d-flex gap-1 mt-2 pt-2 border-top">
+              <button type="button" class="fv-btn-secondary fv-btn-sm flex-grow-1 py-1" id="jw-auto-string" style="font-size:0.74rem;">Auto-String Preset</button>
+              <button type="button" class="fv-btn-secondary fv-btn-sm py-1 text-danger" id="jw-clear-parts" style="font-size:0.74rem;">Clear All</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assembled Parts Sequence -->
+        <div class="fv-card">
+          <div class="fv-card-header py-2">
+            <strong class="small text-uppercase">Assembled Parts (<span id="jw-parts-count">${active.config.parts.length}</span>)</strong>
+            <button type="button" class="fv-btn-secondary fv-btn-sm py-0 px-2" id="jw-mirror-btn" title="Mirror left side symmetrically to right">Mirror L↔R</button>
+          </div>
+          <div class="list-group list-group-flush" id="jw-parts-list" style="max-height:240px; overflow-y:auto;"></div>
+        </div>
+
+        <!-- Saved Designs List -->
+        <div class="fv-card">
+          <div class="fv-card-header py-2"><strong class="small text-uppercase">Saved Studio Pieces (${items.length})</strong></div>
+          <div class="p-2 border-bottom d-flex flex-wrap gap-1">
             ${['All', 'Neck', 'Ear', 'Hand', 'Head', 'Face', 'Waist', 'Foot'].map((bp) =>
               `<button type="button" class="fv-btn-sm ${bp === filterBody ? 'fv-btn-primary' : 'fv-btn-secondary'} py-0 px-2" data-jw-filter="${bp}">${bp}</button>`
             ).join('')}
           </div>
-          <div class="list-group list-group-flush" id="jw-list" style="max-height:600px; overflow-y:auto;"></div>
+          <div class="list-group list-group-flush" id="jw-list" style="max-height:220px; overflow-y:auto;"></div>
         </div>
       </div>
 
-      <!-- Center: Live Jewellery Canvas + Version History -->
+      <!-- Center: Live Interactive 3D Workbench Stage -->
       <div class="col-lg-5">
         <div class="fv-card p-3 mb-3">
-          <div class="d-flex justify-content-between align-items-center mb-2">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
             <div>
               <span class="fv-badge fv-badge-gold" id="jw-ver-badge">v${active.version_number}</span>
               <span class="fv-badge ms-1" id="jw-code-badge">${esc(active.style_code)}</span>
               <span class="fv-badge fv-badge-rose ms-1" id="jw-body-badge">${esc(active.body_part)}</span>
             </div>
-            <button type="button" class="fv-btn-secondary fv-btn-sm" id="jw-export-png"><i data-lucide="download"></i><span>Export PNG</span></button>
+            <div class="d-flex gap-1">
+              <button type="button" class="fv-btn-secondary fv-btn-sm py-0" id="jw-spin-toggle">Pause Spin</button>
+              <button type="button" class="fv-btn-secondary fv-btn-sm py-0" id="jw-reset-cam">Reset View</button>
+              <button type="button" class="fv-btn-secondary fv-btn-sm py-0" id="jw-export-png"><i data-lucide="download"></i><span>PNG</span></button>
+            </div>
           </div>
-          <div class="border rounded-1 p-2 text-center" style="background:#14120F;" id="jw-stage"></div>
+
+          <!-- 3D Viewport -->
+          <div class="position-relative border rounded-1 overflow-hidden" style="background:radial-gradient(circle at 50% 35%, #27211A 0%, #120F0D 80%); height:440px;">
+            <canvas id="jw-3d-canvas" style="width:100%; height:100%; display:block; cursor:grab;"></canvas>
+            <div id="jw-2d-fallback" class="d-none p-3 text-center"></div>
+            <div class="position-absolute bottom-0 start-0 end-0 px-3 py-2 d-flex justify-content-between align-items-center" style="background:rgba(15,13,11,0.72); font-size:0.74rem; pointer-events:none;">
+              <span style="color:#D4AF72;">Click any 3D moti/stone to edit · Drag to rotate 360°</span>
+              <span class="fv-muted" id="jw-sel-hint">No part selected</span>
+            </div>
+          </div>
+
           <div class="d-flex justify-content-between small fv-muted mt-2 px-1">
-            <span>Est. Weight: <strong class="text-light" id="jw-wt-lbl">${active.weight_grams} g</strong></span>
-            <span>Est. Material Cost: <strong class="text-light" id="jw-cost-lbl">${formatCurrency(active.estimated_cost)}</strong></span>
+            <span>Calc. Weight: <strong class="text-light" id="jw-wt-lbl">${active.weight_grams} g</strong></span>
+            <span>Est. Cost: <strong class="text-light" id="jw-cost-lbl">${formatCurrency(active.estimated_cost)}</strong></span>
           </div>
         </div>
 
+        <!-- Selected Single-Part Inspector (Shows when a moti/stone is clicked) -->
+        <div class="fv-card mb-3" id="jw-part-inspector"></div>
+
+        <!-- Version History -->
         <div class="fv-card">
           <div class="fv-card-header py-2"><strong class="small text-uppercase">Design Version History</strong></div>
           <div class="fv-card-body p-3" id="jw-versions-box"></div>
         </div>
       </div>
 
-      <!-- Right: Craft & Material Controls -->
+      <!-- Right: Base Frame, Metal & Gemstone Settings -->
       <div class="col-lg-4">
         <div class="fv-card">
-          <div class="fv-card-header py-2"><strong class="small text-uppercase">Jewellery Craft Controls</strong></div>
+          <div class="fv-card-header py-2"><strong class="small text-uppercase">2. Base Frame &amp; Craft Settings</strong></div>
           <div class="fv-card-body p-3 vstack gap-2">
             <div class="row g-2">
               <div class="col-8"><label class="form-label mb-1" for="jw-title">Piece Name</label><input class="form-control form-control-sm" id="jw-title" value="${esc(active.title)}"></div>
@@ -346,7 +428,7 @@ export async function render(container) {
 
             <div class="row g-2">
               <div class="col-7">
-                <label class="form-label mb-1" for="jw-cat">Jewellery Type (All Body Parts)</label>
+                <label class="form-label mb-1" for="jw-cat">Jewellery Base Type</label>
                 <select class="form-select form-select-sm" id="jw-cat">
                   ${JEWELLERY_CATEGORIES.map((c) => `<option value="${c.id}" data-body="${c.body}" ${c.id === active.category ? 'selected' : ''}>${c.label}</option>`).join('')}
                 </select>
@@ -359,65 +441,22 @@ export async function render(container) {
               </div>
             </div>
 
-            <div class="row g-2">
-              <div class="col-6">
-                <label class="form-label mb-1" for="jw-craft">Craftsmanship</label>
-                <select class="form-select form-select-sm" id="jw-craft">
-                  <option value="kundan" ${active.config.craft === 'kundan' ? 'selected' : ''}>Kundan &amp; Polki</option>
-                  <option value="meenakari" ${active.config.craft === 'meenakari' ? 'selected' : ''}>Meenakari Enamel</option>
-                  <option value="filigree" ${active.config.craft === 'filigree' ? 'selected' : ''}>Filigree Jali</option>
-                  <option value="solitaire" ${active.config.craft === 'solitaire' ? 'selected' : ''}>Modern Solitaire</option>
-                </select>
-              </div>
-              <div class="col-6">
-                <label class="form-label mb-1" for="jw-shape">Stone Cut / Shape</label>
-                <select class="form-select form-select-sm" id="jw-shape">
-                  <option value="round" ${active.config.stoneShape === 'round' ? 'selected' : ''}>Round Brilliant</option>
-                  <option value="teardrop" ${active.config.stoneShape === 'teardrop' ? 'selected' : ''}>Teardrop / Pear</option>
-                  <option value="marquise" ${active.config.stoneShape === 'marquise' ? 'selected' : ''}>Marquise</option>
-                  <option value="square" ${active.config.stoneShape === 'square' ? 'selected' : ''}>Square / Emerald</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="row g-2 align-items-center">
-              <div class="col-6">
-                <label class="form-label mb-1" for="jw-tiers">Strands / Tiers / Bangles</label>
-                <select class="form-select form-select-sm" id="jw-tiers">
-                  <option value="1" ${Number(active.config.tiers) === 1 ? 'selected' : ''}>1 Tier / Single</option>
-                  <option value="2" ${Number(active.config.tiers) === 2 ? 'selected' : ''}>2 Tiers / Layered</option>
-                  <option value="3" ${Number(active.config.tiers) === 3 ? 'selected' : ''}>3 Tiers / Bridal Set</option>
-                </select>
-              </div>
-              <div class="col-6 pt-3">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="jw-drops" ${active.config.pearlDrops !== false ? 'checked' : ''}>
-                  <label class="form-check-label small" for="jw-drops">Pearl / Ghungroo Drops</label>
-                </div>
-              </div>
-            </div>
-
+            <!-- Metal Finishes -->
             <div>
-              <div class="d-flex justify-content-between small"><label for="jw-scale">Stone Size Scale</label><span id="jw-scale-val">${Number(active.config.stoneScale || 1).toFixed(1)}×</span></div>
-              <input type="range" class="form-range" id="jw-scale" min="0.7" max="1.4" step="0.1" value="${active.config.stoneScale || 1}">
-            </div>
-
-            <!-- Metal Presets -->
-            <div>
-              <div class="small fw-semibold mb-1">Metal Finish (<span id="jw-metal-name">${esc(active.metal_finish)}</span>)</div>
+              <div class="small fw-semibold mb-1">Base Metal Finish (<span id="jw-metal-name">${esc(active.metal_finish)}</span>)</div>
               <div class="d-flex flex-wrap gap-1 align-items-center">
                 ${METAL_FINISHES.map((m) => `<button type="button" class="fv-swatch" data-metal="${esc(m.hex)}" data-mname="${esc(m.name)}" style="background:${m.hex};" title="${esc(m.name)}"></button>`).join('')}
                 <input type="color" id="jw-m-col" value="${esc(active.metal_color)}" class="form-control form-control-color ms-1" style="width:36px;height:28px;" aria-label="Custom Metal Colour">
               </div>
             </div>
 
-            <!-- Gemstone Presets -->
+            <!-- Default New Part Gemstone / Pearl Colours -->
             <div>
-              <div class="small fw-semibold mb-1">Primary Gemstone &amp; Pearl Accent</div>
+              <div class="small fw-semibold mb-1">Default Gem &amp; Pearl Colours</div>
               <div class="d-flex flex-wrap gap-1 align-items-center">
                 ${GEM_PRESETS.map((g) => `<button type="button" class="fv-swatch" data-gem="${esc(g.hex)}" style="background:${g.hex};" title="${esc(g.name)}"></button>`).join('')}
-                <input type="color" id="jw-g-col" value="${esc(active.gem_color)}" class="form-control form-control-color ms-1" style="width:36px;height:28px;" aria-label="Custom Gem Colour">
-                <input type="color" id="jw-a-col" value="${esc(active.accent_color)}" class="form-control form-control-color" style="width:36px;height:28px;" aria-label="Pearl / Enamel Accent">
+                <input type="color" id="jw-g-col" value="${esc(active.gem_color)}" class="form-control form-control-color ms-1" style="width:36px;height:28px;" aria-label="Primary Gem Colour">
+                <input type="color" id="jw-a-col" value="${esc(active.accent_color)}" class="form-control form-control-color" style="width:36px;height:28px;" aria-label="Pearl Accent Colour">
               </div>
             </div>
 
@@ -434,8 +473,8 @@ export async function render(container) {
             </div>
 
             <div>
-              <label class="form-label mb-1" for="jw-notes">Karigar / Crafting Notes</label>
-              <textarea class="form-control form-control-sm" id="jw-notes" rows="2">${esc(active.design_notes)}</textarea>
+              <label class="form-label mb-1" for="jw-notes">Karigar / Assembly Notes</label>
+              <textarea class="form-control form-control-sm" id="jw-notes" rows="3" placeholder="Specify bead sequence, wire gauge, clasp type, meenakari colours...">${esc(active.design_notes)}</textarea>
             </div>
           </div>
         </div>
@@ -444,56 +483,512 @@ export async function render(container) {
   `;
   renderIcons(container);
 
-  function syncInputs() {
-    document.getElementById('jw-title').value = active.title;
-    document.getElementById('jw-code').value = active.style_code;
-    document.getElementById('jw-cat').value = active.category;
-    document.getElementById('jw-status').value = active.status;
-    document.getElementById('jw-craft').value = active.config.craft || 'kundan';
-    document.getElementById('jw-shape').value = active.config.stoneShape || 'round';
-    document.getElementById('jw-tiers').value = String(active.config.tiers || 2);
-    document.getElementById('jw-drops').checked = active.config.pearlDrops !== false;
-    document.getElementById('jw-scale').value = active.config.stoneScale || 1.0;
-    document.getElementById('jw-scale-val').textContent = Number(active.config.stoneScale || 1).toFixed(1) + '×';
-    document.getElementById('jw-m-col').value = active.metal_color;
-    document.getElementById('jw-g-col').value = active.gem_color;
-    document.getElementById('jw-a-col').value = active.accent_color;
-    document.getElementById('jw-metal-name').textContent = active.metal_finish;
-    document.getElementById('jw-wt').value = active.weight_grams;
-    document.getElementById('jw-cost').value = active.estimated_cost;
-    document.getElementById('jw-col').value = active.collection_id || '';
-    document.getElementById('jw-notes').value = active.design_notes || '';
-  }
+  // =========================================================
+  // THREE.JS 3D PIECE-BY-PIECE JEWELLERY ENGINE
+  // =========================================================
+  const canvas3d = document.getElementById('jw-3d-canvas');
+  const fallback2d = document.getElementById('jw-2d-fallback');
+  let scene = null;
+  let camera = null;
+  let rootGroup = null;
+  let partMeshes = [];
+  let animatedDrops = [];
+  let animatedPopIns = [];
+  let raycaster = null;
+  let pointerVec = null;
 
-  function refreshStage() {
-    document.getElementById('jw-stage').innerHTML = renderJewellerySVG(active);
-    document.getElementById('jw-ver-badge').textContent = 'v' + active.version_number;
-    document.getElementById('jw-code-badge').textContent = active.style_code;
-    document.getElementById('jw-body-badge').textContent = active.body_part;
-    document.getElementById('jw-wt-lbl').textContent = active.weight_grams + ' g';
-    document.getElementById('jw-cost-lbl').textContent = formatCurrency(active.estimated_cost);
-  }
-
-  function renderList() {
-    const listEl = document.getElementById('jw-list');
-    const filtered = filterBody === 'All' ? items : items.filter((x) => x.body_part === filterBody);
-    if (!filtered.length) {
-      listEl.innerHTML = '<div class="p-3 small fv-muted">No pieces in this category yet.</div>';
+  function init3D() {
+    if (!window.THREE || !hasWebGL() || !canvas3d) {
+      canvas3d?.classList.add('d-none');
+      fallback2d?.classList.remove('d-none');
       return;
     }
+    const THREE = window.THREE;
+    scene = new THREE.Scene();
+
+    const w = canvas3d.clientWidth || 440;
+    const h = canvas3d.clientHeight || 440;
+    camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 50);
+    camera.position.set(0, 0.45, 5.2);
+    camera.lookAt(0, -0.05, 0);
+
+    renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setSize(w, h);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+
+    scene.add(new THREE.AmbientLight(0xfff4e2, 0.95));
+    const key = new THREE.DirectionalLight(0xffe7c4, 2.2);
+    key.position.set(3, 5, 4);
+    scene.add(key);
+    const rim = new THREE.PointLight(0xd9929a, 1.8, 14);
+    rim.position.set(-3, 2, -2);
+    scene.add(rim);
+    const fill = new THREE.PointLight(0xd4af72, 1.4, 12);
+    fill.position.set(0, -2.5, 3);
+    scene.add(fill);
+
+    // Velvet Display Pedestal
+    const stand = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.55, 1.7, 0.14, 48),
+      new THREE.MeshStandardMaterial({ color: 0x1a1714, roughness: 0.55, metalness: 0.2 })
+    );
+    stand.position.y = -1.65;
+    scene.add(stand);
+
+    const standGold = new THREE.Mesh(
+      new THREE.TorusGeometry(1.6, 0.018, 10, 64),
+      new THREE.MeshStandardMaterial({ color: 0xd4af72, roughness: 0.22, metalness: 0.9 })
+    );
+    standGold.rotation.x = Math.PI / 2;
+    standGold.position.y = -1.58;
+    scene.add(standGold);
+
+    rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    raycaster = new THREE.Raycaster();
+    pointerVec = new THREE.Vector2();
+
+    // Drag-to-orbit & Click-to-select-part
+    let dragging = false;
+    let moved = 0;
+    let lastX = 0;
+    let lastY = 0;
+    canvas3d.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      moved = 0;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas3d.style.cursor = 'grabbing';
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging || !rootGroup) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      rootGroup.rotation.y += dx * 0.01;
+      rootGroup.rotation.x = Math.max(-0.55, Math.min(0.65, rootGroup.rotation.x + dy * 0.008));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      canvas3d.style.cursor = 'grab';
+      if (moved < 6 && e.target === canvas3d) {
+        const rect = canvas3d.getBoundingClientRect();
+        pointerVec.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerVec.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointerVec, camera);
+        const hits = raycaster.intersectObjects(partMeshes, true);
+        if (hits.length) {
+          let obj = hits[0].object;
+          while (obj && obj.userData?.partIdx === undefined) obj = obj.parent;
+          if (obj && obj.userData?.partIdx !== undefined) {
+            selectedPartIdx = obj.userData.partIdx;
+            renderPartsList();
+            renderInspector();
+            rebuild3DJewellery();
+          }
+        }
+      }
+    });
+
+    canvas3d.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      camera.position.z = Math.max(2.6, Math.min(7.8, camera.position.z + e.deltaY * 0.003));
+    }, { passive: false });
+
+    const clock = new THREE.Clock();
+    const tick = () => {
+      animId = requestAnimationFrame(tick);
+      const t = clock.getElapsedTime();
+      if (autoRotate && !dragging && rootGroup) {
+        rootGroup.rotation.y += 0.0045;
+      }
+      animatedDrops.forEach((d, idx) => {
+        d.rotation.z = Math.sin(t * 2.1 + idx * 0.7) * 0.07;
+      });
+      for (let i = animatedPopIns.length - 1; i >= 0; i--) {
+        const p = animatedPopIns[i];
+        p.progress = Math.min(1, p.progress + 0.09);
+        const s = p.progress < 0.7 ? (p.progress / 0.7) * 1.15 : 1.15 - ((p.progress - 0.7) / 0.3) * 0.15;
+        p.group.scale.setScalar(p.baseScale * s);
+        if (p.progress >= 1) animatedPopIns.splice(i, 1);
+      }
+      renderer.render(scene, camera);
+    };
+    tick();
+  }
+
+  function create3DPartMesh(part, metalMat, isSelected, popIn = false) {
+    const THREE = window.THREE;
+    const g = new THREE.Group();
+    const sc = Number(part.scale || 1);
+    const colHex = part.color || active.gem_color;
+
+    const pearlMat = new THREE.MeshStandardMaterial({ color: colHex, roughness: 0.14, metalness: 0.12 });
+    const gemMat = new THREE.MeshStandardMaterial({ color: colHex, roughness: 0.08, metalness: 0.25, flatShading: true });
+
+    if (part.type === 'pearl' || part.type === 'black-bead') {
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 20, 20),
+        part.type === 'black-bead' ? new THREE.MeshStandardMaterial({ color: colHex, roughness: 0.1, metalness: 0.35 }) : pearlMat
+      );
+      g.add(m);
+    } else if (part.type === 'gold-bead') {
+      g.add(new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), metalMat));
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 20), metalMat);
+      g.add(ring);
+    } else if (part.type === 'gem') {
+      const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.1, 0.05, 8), metalMat);
+      bezel.rotation.x = Math.PI / 2;
+      g.add(bezel);
+      const stone = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), gemMat);
+      stone.scale.set(1, 1, 0.65);
+      stone.position.z = 0.03;
+      g.add(stone);
+    } else if (part.type === 'kundan') {
+      const frame = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.05, 6), metalMat);
+      frame.rotation.x = Math.PI / 2;
+      g.add(frame);
+      const polki = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.11, 0.06, 6), new THREE.MeshStandardMaterial({ color: colHex, roughness: 0.12, metalness: 0.3 }));
+      polki.rotation.x = Math.PI / 2;
+      polki.position.z = 0.02;
+      g.add(polki);
+    } else if (part.type === 'drop') {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.01, 6, 14), metalMat);
+      ring.position.y = -0.05;
+      g.add(ring);
+      const pear = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 16), pearlMat);
+      pear.rotation.z = Math.PI;
+      pear.position.y = -0.18;
+      g.add(pear);
+    } else if (part.type === 'ghungroo') {
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.1, 8), metalMat);
+      stem.position.y = -0.05;
+      g.add(stem);
+      const bell = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 14), metalMat);
+      bell.position.y = -0.15;
+      g.add(bell);
+    } else if (part.type === 'jhumka-bell') {
+      const domePts = [
+        new THREE.Vector2(0.02, 0.14),
+        new THREE.Vector2(0.12, 0.1),
+        new THREE.Vector2(0.24, -0.04),
+        new THREE.Vector2(0.28, -0.18),
+        new THREE.Vector2(0.24, -0.18),
+      ];
+      const dome = new THREE.Mesh(new THREE.LatheGeometry(domePts, 24), metalMat);
+      g.add(dome);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.02, 10, 28), metalMat);
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = -0.18;
+      g.add(rim);
+    } else if (part.type === 'medallion') {
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.05, 24), metalMat);
+      disc.rotation.x = Math.PI / 2;
+      g.add(disc);
+      const centerGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), gemMat);
+      centerGem.scale.set(1, 1, 0.6);
+      centerGem.position.z = 0.04;
+      g.add(centerGem);
+      for (let h = 0; h < 8; h++) {
+        const a = (h / 8) * Math.PI * 2;
+        const bead = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), new THREE.MeshStandardMaterial({ color: active.accent_color, roughness: 0.15 }));
+        bead.position.set(Math.cos(a) * 0.21, Math.sin(a) * 0.21, 0.03);
+        g.add(bead);
+      }
+    }
+
+    // Optional Hanging Drop under any part
+    if (Number(part.dropLen || 0) > 0) {
+      const len = Number(part.dropLen);
+      const dropHolder = new THREE.Group();
+      const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, len, 6), metalMat);
+      wire.position.y = -0.1 - len / 2;
+      dropHolder.add(wire);
+      const moti = new THREE.Mesh(
+        new THREE.SphereGeometry(0.055, 14, 14),
+        new THREE.MeshStandardMaterial({ color: active.accent_color, roughness: 0.14, metalness: 0.15 })
+      );
+      moti.position.y = -0.12 - len;
+      dropHolder.add(moti);
+      g.add(dropHolder);
+      animatedDrops.push(dropHolder);
+    }
+
+    if (isSelected) {
+      const selRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.24, 0.015, 8, 28),
+        new THREE.MeshBasicMaterial({ color: 0xfbe5a8 })
+      );
+      g.add(selRing);
+    }
+
+    if (popIn) {
+      g.scale.setScalar(0.1);
+      animatedPopIns.push({ group: g, baseScale: sc, progress: 0 });
+    } else {
+      g.scale.setScalar(sc);
+    }
+    return g;
+  }
+
+  function rebuild3DJewellery(popNewestIdx = -1) {
+    if (!rootGroup || !window.THREE) {
+      if (fallback2d) fallback2d.innerHTML = renderJewellerySVG(active);
+      return;
+    }
+    const THREE = window.THREE;
+    while (rootGroup.children.length) rootGroup.remove(rootGroup.children[0]);
+    partMeshes = [];
+    animatedDrops = [];
+
+    const finishObj = METAL_FINISHES.find((m) => m.name === active.metal_finish) || METAL_FINISHES[0];
+    const metalMat = new THREE.MeshStandardMaterial({
+      color: active.metal_color || '#D4AF72',
+      roughness: finishObj.roughness,
+      metalness: finishObj.metalness,
+    });
+
+    const cat = active.category;
+    const parts = active.config.parts || [];
+    const pts = getBaseCurvePoints(cat, Math.max(parts.length, 5));
+
+    // Base Frame Wire / Hoop / Hook
+    if (cat === 'Kangan / Bangles' || cat === 'Bracelet') {
+      const hoop = new THREE.Mesh(new THREE.TorusGeometry(1.22, cat === 'Bracelet' ? 0.05 : 0.08, 16, 64), metalMat);
+      hoop.rotation.x = Math.PI / 2 - 0.35;
+      rootGroup.add(hoop);
+    } else if (cat === 'Finger Ring') {
+      const shank = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.075, 16, 56), metalMat);
+      rootGroup.add(shank);
+    } else if (cat === 'Jhumka' || cat === 'Chandbali' || cat === 'Studs & Drops') {
+      [-0.95, 0.95].forEach((ex) => {
+        const hook = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.025, 10, 24, Math.PI * 1.3), metalMat);
+        hook.position.set(ex, 1.05, 0);
+        rootGroup.add(hook);
+        const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.5, 10), metalMat);
+        bar.position.set(ex, 0.15, 0);
+        rootGroup.add(bar);
+      });
+    } else if (cat === 'Maang Tikka') {
+      const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.2, 10), metalMat);
+      chain.position.set(0, 0.25, 0.05);
+      rootGroup.add(chain);
+    } else if (cat === 'Nath / Nose Ring') {
+      const nath = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.036, 14, 56), metalMat);
+      rootGroup.add(nath);
+    } else if (cat === 'Haathphool') {
+      const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.0, 12), metalMat);
+      wrist.rotation.z = Math.PI / 2;
+      wrist.position.set(0, -0.97, 0.12);
+      rootGroup.add(wrist);
+      [[-0.58, 0.85], [0, 1.05], [0.58, 0.82]].forEach(([fx, fy]) => {
+        const dist = Math.hypot(fx, fy + 0.15);
+        const link = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, dist, 8), metalMat);
+        link.position.set(fx / 2, (fy - 0.15) / 2, 0.18);
+        link.rotation.z = -Math.atan2(fx, fy + 0.15);
+        rootGroup.add(link);
+      });
+    } else {
+      // Necklace / Choker / Mangalsutra / Kamarbandh / Payal curved wire
+      const curvePts = pts.map((p) => new THREE.Vector3(p.x, p.y, p.z));
+      const curve = new THREE.CatmullRomCurve3(curvePts);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.028, 10, false), metalMat);
+      rootGroup.add(tube);
+    }
+
+    // Place each individual 3D Moti / Gem / Component onto its slot
+    parts.forEach((part, idx) => {
+      const slot = pts[idx % pts.length];
+      const mesh = create3DPartMesh(part, metalMat, idx === selectedPartIdx, idx === popNewestIdx);
+      mesh.userData = { partIdx: idx };
+      if (cat === 'Kangan / Bangles' || cat === 'Bracelet') {
+        const ang = (idx / Math.max(1, parts.length)) * Math.PI * 2;
+        const r = 1.24;
+        const yTilt = Math.sin(ang) * r;
+        mesh.position.set(Math.cos(ang) * r, yTilt * Math.sin(0.35), yTilt * Math.cos(0.35));
+      } else {
+        mesh.position.set(slot.x, slot.y, slot.z);
+        if (slot.rotZ) mesh.rotation.z = slot.rotZ;
+      }
+      rootGroup.add(mesh);
+      partMeshes.push(mesh);
+
+      // Mirror Right Earring automatically for Ear category
+      if (slot.mirrorX !== undefined) {
+        const mirrorMesh = create3DPartMesh(part, metalMat, idx === selectedPartIdx, idx === popNewestIdx);
+        mirrorMesh.userData = { partIdx: idx };
+        mirrorMesh.position.set(slot.mirrorX, slot.y, slot.z);
+        rootGroup.add(mirrorMesh);
+        partMeshes.push(mirrorMesh);
+      }
+    });
+
+    recalcTotals();
+  }
+
+  function recalcTotals() {
+    const parts = active.config.parts || [];
+    let wt = 6.0; // Base frame metal
+    let cost = 1200; // Base karigar & wire
+    parts.forEach((p) => {
+      const catItem = PART_CATALOG.find((c) => c.type === p.type) || PART_CATALOG[0];
+      const sc = Number(p.scale || 1);
+      wt += catItem.weight * sc;
+      cost += catItem.cost * sc + (Number(p.dropLen || 0) > 0 ? 110 : 0);
+    });
+    active.weight_grams = +wt.toFixed(1);
+    active.estimated_cost = Math.round(cost / 10) * 10;
+    document.getElementById('jw-wt').value = active.weight_grams;
+    document.getElementById('jw-cost').value = active.estimated_cost;
+    document.getElementById('jw-wt-lbl').textContent = active.weight_grams + ' g';
+    document.getElementById('jw-cost-lbl').textContent = formatCurrency(active.estimated_cost);
+    document.getElementById('jw-parts-count').textContent = String(parts.length);
+  }
+
+  function renderPartsList() {
+    const list = document.getElementById('jw-parts-list');
+    const parts = active.config.parts || [];
+    if (!parts.length) {
+      list.innerHTML = '<div class="p-3 small fv-muted">Empty frame! Click parts above (+ Moti, + Gem, + Kundan...) to build your design piece by piece.</div>';
+      return;
+    }
+    list.innerHTML = parts.map((p, idx) => {
+      const meta = PART_CATALOG.find((c) => c.type === p.type);
+      const isSel = idx === selectedPartIdx;
+      return `
+        <div class="list-group-item py-1 px-2 d-flex align-items-center justify-content-between gap-1" style="${isSel ? 'background:rgba(212,175,114,0.18); border-left:2px solid var(--fv-gold);' : ''}">
+          <button type="button" class="btn btn-sm p-0 text-start flex-grow-1 d-flex align-items-center gap-2" data-part-sel="${idx}">
+            <span class="fv-swatch" style="width:11px;height:11px;background:${esc(p.color)};"></span>
+            <span class="small text-truncate">#${idx + 1} ${esc(meta?.label || p.type)}</span>
+          </button>
+          <div class="d-flex gap-1">
+            <button type="button" class="btn btn-sm p-0 px-1" data-part-up="${idx}" title="Move earlier">↑</button>
+            <button type="button" class="btn btn-sm p-0 px-1 text-danger" data-part-del="${idx}" title="Remove part">×</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    list.querySelectorAll('[data-part-sel]').forEach((b) => b.addEventListener('click', () => {
+      selectedPartIdx = Number(b.dataset.partSel);
+      renderPartsList();
+      renderInspector();
+      rebuild3DJewellery();
+    }));
+    list.querySelectorAll('[data-part-up]').forEach((b) => b.addEventListener('click', () => {
+      const i = Number(b.dataset.partUp);
+      if (i <= 0) return;
+      [parts[i - 1], parts[i]] = [parts[i], parts[i - 1]];
+      selectedPartIdx = i - 1;
+      renderPartsList();
+      renderInspector();
+      rebuild3DJewellery();
+    }));
+    list.querySelectorAll('[data-part-del]').forEach((b) => b.addEventListener('click', () => {
+      const i = Number(b.dataset.partDel);
+      parts.splice(i, 1);
+      if (selectedPartIdx >= parts.length) selectedPartIdx = parts.length - 1;
+      renderPartsList();
+      renderInspector();
+      rebuild3DJewellery();
+    }));
+  }
+
+  function renderInspector() {
+    const box = document.getElementById('jw-part-inspector');
+    const hint = document.getElementById('jw-sel-hint');
+    const parts = active.config.parts || [];
+    const part = parts[selectedPartIdx];
+    if (!part) {
+      if (hint) hint.textContent = 'Click a moti/stone to customize';
+      box.innerHTML = `<div class="fv-card-body p-3 small fv-muted">Click any 3D moti, kundan, or gemstone on the canvas (or in Assembled Parts) to edit its individual colour, size, type, or hanging drop.</div>`;
+      return;
+    }
+    const meta = PART_CATALOG.find((c) => c.type === part.type);
+    if (hint) hint.textContent = `Editing #${selectedPartIdx + 1}: ${meta?.label || part.type}`;
+    box.innerHTML = `
+      <div class="fv-card-header py-2">
+        <strong class="small text-uppercase">Editing Part #${selectedPartIdx + 1} (${esc(meta?.label || part.type)})</strong>
+        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" id="insp-del">Remove</button>
+      </div>
+      <div class="fv-card-body p-3 vstack gap-2">
+        <div class="row g-2 align-items-end">
+          <div class="col-5">
+            <label class="form-label mb-1" for="insp-type">Swap Part Type</label>
+            <select class="form-select form-select-sm" id="insp-type">
+              ${PART_CATALOG.map((c) => `<option value="${c.type}" ${c.type === part.type ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="col-3">
+            <label class="form-label mb-1" for="insp-col">Colour</label>
+            <input type="color" class="form-control form-control-color w-100" id="insp-col" value="${esc(part.color)}">
+          </div>
+          <div class="col-4">
+            <label class="form-label mb-1" for="insp-drop">Hanging Moti Drop</label>
+            <select class="form-select form-select-sm" id="insp-drop">
+              <option value="0" ${Number(part.dropLen || 0) === 0 ? 'selected' : ''}>None</option>
+              <option value="0.12" ${Number(part.dropLen) === 0.12 ? 'selected' : ''}>Short Drop</option>
+              <option value="0.22" ${Number(part.dropLen) === 0.22 ? 'selected' : ''}>Long Drop</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="d-flex justify-content-between small"><label for="insp-scale">Part Size</label><span>${Number(part.scale || 1).toFixed(2)}×</span></div>
+          <input type="range" class="form-range" id="insp-scale" min="0.55" max="1.6" step="0.05" value="${part.scale || 1}">
+        </div>
+      </div>
+    `;
+
+    document.getElementById('insp-type')?.addEventListener('change', (e) => {
+      part.type = e.target.value;
+      renderPartsList();
+      renderInspector();
+      rebuild3DJewellery(selectedPartIdx);
+    });
+    document.getElementById('insp-col')?.addEventListener('input', (e) => {
+      part.color = e.target.value;
+      renderPartsList();
+      rebuild3DJewellery();
+    });
+    document.getElementById('insp-drop')?.addEventListener('change', (e) => {
+      part.dropLen = Number(e.target.value);
+      rebuild3DJewellery();
+    });
+    document.getElementById('insp-scale')?.addEventListener('input', (e) => {
+      part.scale = Number(e.target.value);
+      rebuild3DJewellery();
+    });
+    document.getElementById('insp-del')?.addEventListener('click', () => {
+      parts.splice(selectedPartIdx, 1);
+      selectedPartIdx = Math.min(selectedPartIdx, parts.length - 1);
+      renderPartsList();
+      renderInspector();
+      rebuild3DJewellery();
+    });
+  }
+
+  function renderSavedList() {
+    const listEl = document.getElementById('jw-list');
+    const filtered = filterBody === 'All' ? items : items.filter((x) => x.body_part === filterBody);
     listEl.innerHTML = filtered.map((it) => `
       <div class="list-group-item d-flex align-items-center justify-content-between gap-2" style="${Number(it.id) === Number(active.id) ? 'background:rgba(212,175,114,0.16); border-left:2px solid var(--fv-gold);' : ''}">
         <button type="button" class="btn btn-sm p-0 text-start flex-grow-1" data-jw-pick="${it.id}">
           <div class="d-flex align-items-center gap-2">
-            <span class="fv-swatch" style="width:12px;height:12px;background:${esc(it.metal_color)};"></span>
-            <span class="fv-swatch" style="width:12px;height:12px;background:${esc(it.gem_color)};"></span>
+            <span class="fv-swatch" style="width:11px;height:11px;background:${esc(it.metal_color)};"></span>
+            <span class="fv-swatch" style="width:11px;height:11px;background:${esc(it.gem_color)};"></span>
             <span class="small text-truncate">${esc(it.title)}</span>
           </div>
-          <div class="fv-muted" style="font-size:0.72rem;">${esc(it.category)} (${esc(it.body_part)}) · v${it.version_number}</div>
+          <div class="fv-muted" style="font-size:0.72rem;">${esc(it.category)} · v${it.version_number}</div>
         </button>
         <button type="button" class="btn btn-sm text-danger p-1" data-jw-del="${it.id}">×</button>
       </div>
-    `).join('');
+    `).join('') || '<div class="p-3 small fv-muted">No pieces in this category.</div>';
 
     listEl.querySelectorAll('[data-jw-pick]').forEach((b) => b.addEventListener('click', () => {
       const f = items.find((x) => Number(x.id) === Number(b.dataset.jwPick));
@@ -503,13 +998,23 @@ export async function render(container) {
         body_part: f.body_part, collection_id: f.collection_id || '', status: f.status,
         metal_finish: f.metal_finish, metal_color: f.metal_color, gem_color: f.gem_color,
         accent_color: f.accent_color, weight_grams: f.weight_grams, estimated_cost: f.estimated_cost,
-        config: { ...(f.config || {}) }, design_notes: f.design_notes || '',
-        version_number: f.version_number || 1, version_history: f.version_history || [],
+        config: {
+          ...(f.config || {}),
+          parts: Array.isArray(f.config?.parts) && f.config.parts.length
+            ? JSON.parse(JSON.stringify(f.config.parts))
+            : buildDefaultParts(f.category, f.metal_color, f.gem_color, f.accent_color),
+        },
+        design_notes: f.design_notes || '',
+        version_number: f.version_number || 1,
+        version_history: f.version_history || [],
       });
+      selectedPartIdx = -1;
       syncInputs();
-      refreshStage();
-      renderList();
+      renderPartsList();
+      renderInspector();
+      renderSavedList();
       renderVersions();
+      rebuild3DJewellery();
     }));
 
     listEl.querySelectorAll('[data-jw-del]').forEach((b) => b.addEventListener('click', async () => {
@@ -517,7 +1022,7 @@ export async function render(container) {
       await api.del('api/jewellery.php?id=' + b.dataset.jwDel);
       items = items.filter((x) => Number(x.id) !== Number(b.dataset.jwDel));
       if (Number(active.id) === Number(b.dataset.jwDel)) active.id = null;
-      renderList();
+      renderSavedList();
       toast('Jewellery design deleted.');
     }));
   }
@@ -526,7 +1031,7 @@ export async function render(container) {
     const box = document.getElementById('jw-versions-box');
     const hist = Array.isArray(active.version_history) ? active.version_history : [];
     if (!hist.length) {
-      box.innerHTML = '<div class="small fv-muted">Save a new version to track metal &amp; gemstone variations.</div>';
+      box.innerHTML = '<div class="small fv-muted">Save a new version to keep snapshots of your bead &amp; gem assemblies.</div>';
       return;
     }
     box.innerHTML = hist.slice().reverse().map((v, idx) => `
@@ -538,81 +1043,171 @@ export async function render(container) {
     box.querySelectorAll('[data-jw-restore]').forEach((b) => b.addEventListener('click', () => {
       const snap = hist[Number(b.dataset.jwRestore)];
       if (!snap) return;
-      if (snap.config) active.config = { ...snap.config };
+      if (snap.config) active.config = JSON.parse(JSON.stringify(snap.config));
       if (snap.metal_color) active.metal_color = snap.metal_color;
       if (snap.gem_color) active.gem_color = snap.gem_color;
       if (snap.accent_color) active.accent_color = snap.accent_color;
+      selectedPartIdx = -1;
       syncInputs();
-      refreshStage();
+      renderPartsList();
+      renderInspector();
+      rebuild3DJewellery();
       toast('Restored v' + snap.version + '.');
     }));
   }
 
-  // Event Listeners
+  function syncInputs() {
+    document.getElementById('jw-title').value = active.title;
+    document.getElementById('jw-code').value = active.style_code;
+    document.getElementById('jw-cat').value = active.category;
+    document.getElementById('jw-status').value = active.status;
+    document.getElementById('jw-m-col').value = active.metal_color;
+    document.getElementById('jw-g-col').value = active.gem_color;
+    document.getElementById('jw-a-col').value = active.accent_color;
+    document.getElementById('jw-metal-name').textContent = active.metal_finish;
+    document.getElementById('jw-col').value = active.collection_id || '';
+    document.getElementById('jw-notes').value = active.design_notes || '';
+    document.getElementById('jw-ver-badge').textContent = 'v' + active.version_number;
+    document.getElementById('jw-code-badge').textContent = active.style_code;
+    document.getElementById('jw-body-badge').textContent = active.body_part;
+  }
+
+  // Piece-by-Piece Addition Actions
+  container.querySelectorAll('[data-add-part]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const type = btn.dataset.addPart;
+      const catMeta = JEWELLERY_CATEGORIES.find((c) => c.id === active.category);
+      const maxSlots = catMeta?.slots || 13;
+      if (active.config.parts.length >= maxSlots) {
+        return toast(`Frame holds up to ${maxSlots} parts. Remove a part or swap an existing one.`, 'error');
+      }
+      const defColor = type === 'pearl' || type === 'drop'
+        ? active.accent_color
+        : (type === 'gold-bead' || type === 'ghungroo' || type === 'jhumka-bell'
+          ? active.metal_color
+          : (type === 'black-bead' ? '#1B1A1C' : active.gem_color));
+
+      active.config.parts.push({
+        id: 'p' + Date.now(),
+        type,
+        color: defColor,
+        scale: 1.0,
+        dropLen: 0,
+      });
+      selectedPartIdx = active.config.parts.length - 1;
+      renderPartsList();
+      renderInspector();
+      rebuild3DJewellery(selectedPartIdx);
+    });
+  });
+
+  document.getElementById('jw-mirror-btn')?.addEventListener('click', () => {
+    const half = active.config.parts.slice(0, Math.ceil(active.config.parts.length / 2));
+    const rev = [...half].reverse().slice(active.config.parts.length % 2 === 1 ? 1 : 0);
+    active.config.parts = [...half, ...rev.map((p, idx) => ({ ...p, id: 'm' + Date.now() + idx }))];
+    renderPartsList();
+    rebuild3DJewellery();
+    toast('Mirrored left-to-right symmetry.');
+  });
+
+  document.getElementById('jw-auto-string')?.addEventListener('click', () => {
+    active.config.parts = buildDefaultParts(active.category, active.metal_color, active.gem_color, active.accent_color);
+    selectedPartIdx = -1;
+    renderPartsList();
+    renderInspector();
+    rebuild3DJewellery();
+  });
+
+  document.getElementById('jw-clear-parts')?.addEventListener('click', () => {
+    active.config.parts = [];
+    selectedPartIdx = -1;
+    renderPartsList();
+    renderInspector();
+    rebuild3DJewellery();
+  });
+
+  document.getElementById('jw-new-btn')?.addEventListener('click', () => {
+    Object.assign(active, {
+      id: null,
+      style_code: 'FV-JW-' + Math.floor(100 + Math.random() * 900),
+      title: 'Custom Assembled Piece',
+      version_number: 1,
+      version_history: [],
+      design_notes: '',
+    });
+    active.config.parts = [];
+    selectedPartIdx = -1;
+    syncInputs();
+    renderPartsList();
+    renderInspector();
+    renderSavedList();
+    renderVersions();
+    rebuild3DJewellery();
+    toast('Started a blank frame. Click parts in the tray to assemble one by one!');
+  });
+
+  document.getElementById('jw-spin-toggle')?.addEventListener('click', (e) => {
+    autoRotate = !autoRotate;
+    e.target.textContent = autoRotate ? 'Pause Spin' : 'Auto Spin';
+  });
+
+  document.getElementById('jw-reset-cam')?.addEventListener('click', () => {
+    if (rootGroup) rootGroup.rotation.set(0, 0, 0);
+    if (camera) camera.position.set(0, 0.45, 5.2);
+  });
+
+  // Base Settings Bindings
   container.querySelectorAll('[data-jw-filter]').forEach((b) => b.addEventListener('click', () => {
     filterBody = b.dataset.jwFilter;
     container.querySelectorAll('[data-jw-filter]').forEach((x) => {
       x.classList.toggle('fv-btn-primary', x.dataset.jwFilter === filterBody);
       x.classList.toggle('fv-btn-secondary', x.dataset.jwFilter !== filterBody);
     });
-    renderList();
+    renderSavedList();
   }));
-
-  const bind = (id, fn) => document.getElementById(id)?.addEventListener('input', (e) => { fn(e.target.value); refreshStage(); });
-  bind('jw-title', (v) => { active.title = v; });
-  bind('jw-code', (v) => { active.style_code = v; });
-  bind('jw-status', (v) => { active.status = v; });
-  bind('jw-craft', (v) => { active.config.craft = v; });
-  bind('jw-shape', (v) => { active.config.stoneShape = v; });
-  bind('jw-tiers', (v) => { active.config.tiers = Number(v); });
-  bind('jw-scale', (v) => { active.config.stoneScale = Number(v); document.getElementById('jw-scale-val').textContent = Number(v).toFixed(1) + '×'; });
-  bind('jw-m-col', (v) => { active.metal_color = v; active.metal_finish = 'Custom Finish'; document.getElementById('jw-metal-name').textContent = active.metal_finish; });
-  bind('jw-g-col', (v) => { active.gem_color = v; });
-  bind('jw-a-col', (v) => { active.accent_color = v; });
-  bind('jw-wt', (v) => { active.weight_grams = Number(v || 0); });
-  bind('jw-cost', (v) => { active.estimated_cost = Number(v || 0); });
-  bind('jw-col', (v) => { active.collection_id = v; });
-  bind('jw-notes', (v) => { active.design_notes = v; });
 
   document.getElementById('jw-cat')?.addEventListener('change', (e) => {
     active.category = e.target.value;
     active.body_part = e.target.selectedOptions[0]?.dataset.body || 'Neck';
-    refreshStage();
+    document.getElementById('jw-body-badge').textContent = active.body_part;
+    rebuild3DJewellery();
   });
 
-  document.getElementById('jw-drops')?.addEventListener('change', (e) => {
-    active.config.pearlDrops = e.target.checked;
-    refreshStage();
-  });
+  document.getElementById('jw-title')?.addEventListener('input', (e) => { active.title = e.target.value; });
+  document.getElementById('jw-code')?.addEventListener('input', (e) => { active.style_code = e.target.value; document.getElementById('jw-code-badge').textContent = active.style_code; });
+  document.getElementById('jw-status')?.addEventListener('change', (e) => { active.status = e.target.value; });
+  document.getElementById('jw-col')?.addEventListener('change', (e) => { active.collection_id = e.target.value; });
+  document.getElementById('jw-notes')?.addEventListener('input', (e) => { active.design_notes = e.target.value; });
 
   container.querySelectorAll('[data-metal]').forEach((b) => b.addEventListener('click', () => {
     active.metal_color = b.dataset.metal;
     active.metal_finish = b.dataset.mname;
     document.getElementById('jw-m-col').value = active.metal_color;
     document.getElementById('jw-metal-name').textContent = active.metal_finish;
-    refreshStage();
+    rebuild3DJewellery();
   }));
+
+  document.getElementById('jw-m-col')?.addEventListener('input', (e) => {
+    active.metal_color = e.target.value;
+    active.metal_finish = 'Custom Finish';
+    document.getElementById('jw-metal-name').textContent = active.metal_finish;
+    rebuild3DJewellery();
+  });
 
   container.querySelectorAll('[data-gem]').forEach((b) => b.addEventListener('click', () => {
     active.gem_color = b.dataset.gem;
     document.getElementById('jw-g-col').value = active.gem_color;
-    refreshStage();
   }));
+  document.getElementById('jw-g-col')?.addEventListener('input', (e) => { active.gem_color = e.target.value; });
+  document.getElementById('jw-a-col')?.addEventListener('input', (e) => { active.accent_color = e.target.value; });
 
-  document.getElementById('jw-new-btn')?.addEventListener('click', () => {
-    Object.assign(active, {
-      id: null,
-      style_code: 'FV-JW-' + Math.floor(100 + Math.random() * 900),
-      title: 'Untitled Jewellery Piece',
-      version_number: 1,
-      version_history: [],
-      design_notes: '',
-    });
-    syncInputs();
-    refreshStage();
-    renderList();
-    renderVersions();
-  });
+  async function capturePreviewPng() {
+    if (renderer && scene && camera) {
+      renderer.render(scene, camera);
+      return canvas3d.toDataURL('image/png');
+    }
+    return svgMarkupToPngDataUrl(renderJewellerySVG(active));
+  }
 
   async function saveJewellery(asNewVer = false) {
     const svg = renderJewellerySVG(active);
@@ -628,31 +1223,31 @@ export async function render(container) {
       metal_color: active.metal_color,
       gem_color: active.gem_color,
       accent_color: active.accent_color,
-      weight_grams: active.weight_grams,
-      estimated_cost: active.estimated_cost,
+      weight_grams: Number(document.getElementById('jw-wt').value || active.weight_grams),
+      estimated_cost: Number(document.getElementById('jw-cost').value || active.estimated_cost),
       config: active.config,
       design_notes: active.design_notes,
       thumbnail_svg: svg,
       save_new_version: asNewVer,
-      version_note: asNewVer ? (prompt('Version note:', 'Updated gemstone & craft setting') || 'Revision') : 'Updated',
+      version_note: asNewVer ? (prompt('Version note:', 'Updated 3D bead & gem assembly') || 'Revision') : 'Updated',
     };
     try {
       if (active.id) {
         const res = await api.put('api/jewellery.php', payload);
         active.version_number = res.version_number || active.version_number;
-        toast(asNewVer ? `Saved as v${active.version_number}.` : 'Jewellery design updated.');
+        toast(asNewVer ? `Saved as v${active.version_number}.` : '3D Jewellery design saved.');
       } else {
         const res = await api.post('api/jewellery.php', payload);
         active.id = res.id;
-        toast('Jewellery design saved.');
+        toast('3D Jewellery design saved.');
       }
       const listRes = await api.get('api/jewellery.php');
       items = listRes.jewellery || [];
       const cur = items.find((x) => Number(x.id) === Number(active.id));
       if (cur) active.version_history = cur.version_history || [];
-      renderList();
+      renderSavedList();
       renderVersions();
-      refreshStage();
+      syncInputs();
     } catch (err) {
       toast(err.message, 'error');
     }
@@ -662,19 +1257,27 @@ export async function render(container) {
   document.getElementById('jw-ver-btn')?.addEventListener('click', () => saveJewellery(true));
 
   document.getElementById('jw-export-png')?.addEventListener('click', async () => {
-    const png = await svgMarkupToPngDataUrl(renderJewellerySVG(active));
+    const png = await capturePreviewPng();
     const a = document.createElement('a');
     a.href = png;
-    a.download = `${active.style_code}_jewellery.png`;
+    a.download = `${active.style_code}_3d_jewellery.png`;
     a.click();
   });
 
   document.getElementById('jw-pdf-btn')?.addEventListener('click', async () => {
-    const png = await svgMarkupToPngDataUrl(renderJewellerySVG(active));
+    const png = await capturePreviewPng();
     exportJewelleryPDF({ ...active, dataUrl: png }, profile);
   });
 
-  refreshStage();
-  renderList();
+  init3D();
+  renderPartsList();
+  renderInspector();
+  renderSavedList();
   renderVersions();
+  rebuild3DJewellery();
+
+  return () => {
+    if (animId) cancelAnimationFrame(animId);
+    if (renderer) renderer.dispose();
+  };
 }
